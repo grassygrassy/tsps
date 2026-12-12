@@ -129,7 +129,10 @@ const forks = paginate(
   (d) => d.repository.forks,
   (n) => n.createdAt,
 );
-writeFileSync(join(dataDir, 'community.json'), JSON.stringify({ stars, forks }));
+// GitHub can report a star count without listing who starred or when; keep the count either way
+const starCount = gql(`query{${repoHead}{stargazerCount}}`).repository.stargazerCount;
+if (starCount && !stars.length) console.error(`stars: ${starCount} counted, but GitHub returned no dates for them`);
+writeFileSync(join(dataDir, 'community.json'), JSON.stringify({ stars, starCount, forks }));
 }
 
 // One sample commit per author email -> the GitHub account GitHub links that commit to.

@@ -446,6 +446,8 @@ const site = {
   contribNew,
   active7,
   stars,
+  starCount: community.starCount ?? community.stars.length,
+  starsDated: community.stars.length > 0, // false when GitHub gives a count but no dates
   forks,
   areas: AREAS,
   areaLand: Object.fromEntries(AREAS.map((a) => [a.id, round(areaLand[a.id])])),

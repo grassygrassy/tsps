@@ -204,6 +204,7 @@ footer a { color: var(--ink-2); }
     <div class="panel">
       <div class="chips" id="series-chips"></div>
       <div class="chart" id="growth-chart" style="margin-top:16px"></div>
+      <p class="note" id="growth-note" hidden></p>
       <details class="table"><summary>Weekly figures</summary><div class="scroll" id="growth-table"></div></details>
     </div>
     <div class="duo">
@@ -502,11 +503,13 @@ const metrics = {
     ],
   },
   community: {
-    label: 'Stars and forks', unit: '',
+    // stars are only drawn when GitHub gives their dates; a count alone is stated, not plotted
+    label: D.starsDated ? 'Stars and forks' : 'Forks', unit: '',
     series: [
       { id: 'forks', name: 'Forks', flow: D.forks, base: 0 },
-      { id: 'stars', name: 'Stars', flow: D.stars, base: 0 },
+      ...(D.starsDated ? [{ id: 'stars', name: 'Stars', flow: D.stars, base: 0 }] : []),
     ],
+    note: D.starsDated || !D.starCount ? '' : `The repository also has ${int(D.starCount)} stars. GitHub does not publish when they were given, so they have no line here.`,
   },
   compare: {
     label: 'Compare', unit: '% of today', percent: true,
@@ -531,6 +534,8 @@ function seriesName(s) {
 }
 function drawGrowth() {
   const m = metrics[state.metric];
+  $('growth-note').textContent = m.note || '';
+  $('growth-note').hidden = !m.note;
   const host = $('growth-chart');
   host.replaceChildren();
   const W = host.clientWidth, wide = W >= 720;
