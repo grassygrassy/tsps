@@ -1,0 +1,1049 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>tsps: every contribution since the repository opened</title>
+<style>
+:root {
+  color-scheme: dark;
+  --page: #000000;
+  --surface: #0d0d0f;
+  --raised: #161618;
+  --ink: #f5f5f7;
+  --ink-2: #a1a1a6;
+  --ink-3: #6e6e73;
+  --hair: rgba(255, 255, 255, 0.09);
+  --grid: #232326;
+  --axis: #3a3a3e;
+  --combat: #eb6263;
+  --quests: #338ced;
+  --skills: #e76624;
+  --minigames: #00a888;
+  --world: #d28e05;
+  --modes: #e24d8b;
+  --client: #0aac23;
+  --platform: #9887ef;
+  --s1: #338ced;
+  --s2: #e76624;
+  --s3: #00a888;
+  --s4: #d28e05;
+  --s5: #e24d8b;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--page); scroll-behavior: smooth; }
+body { margin: 0; overflow-x: hidden; background: var(--page); color: var(--ink); font-family: var(--font); font-size: 17px; line-height: 1.47; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+.wrap { max-width: 1360px; margin: 0 auto; padding-left: 32px; padding-right: 32px; }
+h1, h2 { font-weight: 600; letter-spacing: -0.022em; line-height: 1.06; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(44px, 7.2vw, 96px); }
+h2 { font-size: clamp(32px, 4.6vw, 60px); max-width: 20ch; }
+.lede { font-size: clamp(19px, 1.9vw, 24px); line-height: 1.38; color: var(--ink-2); max-width: 46ch; margin: 24px 0 0; }
+.lede b { color: var(--ink); font-weight: 600; }
+section { padding-top: 120px; }
+
+/* hero */
+.hero { padding-top: 96px; }
+.hero .repo { font-size: 21px; font-weight: 600; color: var(--ink-2); text-decoration: none; display: inline-block; margin-bottom: 20px; }
+.hero .repo:hover { color: var(--ink); }
+.hero-stream { margin-top: 64px; }
+.hero-stream svg { display: block; width: 100%; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 20px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--ink-2); }
+.legend li { display: flex; align-items: center; gap: 8px; }
+.legend i { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+
+/* controls */
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 40px; }
+.seg { display: inline-flex; background: var(--raised); border-radius: 10px; padding: 2px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.seg::-webkit-scrollbar { display: none; }
+.seg button { flex: none; white-space: nowrap; border: 0; background: none; padding: 6px 14px; border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--ink-2); cursor: pointer; transition: background-color 150ms ease-out, color 150ms ease-out; }
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed="true"] { background: #2c2c30; color: var(--ink); }
+.seg button:disabled { opacity: 0.35; cursor: default; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--hair); background: none; border-radius: 999px; padding: 6px 12px 6px 10px; font-size: 14px; color: var(--ink); cursor: pointer; transition: opacity 150ms ease-out, border-color 150ms ease-out; }
+.chip i { width: 14px; height: 2px; border-radius: 1px; flex: none; }
+.chip[aria-pressed="false"] { opacity: 0.42; }
+.chip:hover { border-color: rgba(255, 255, 255, 0.26); }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid #338ced; outline-offset: 2px; }
+.spacer { flex: 1; }
+
+/* cards for charts */
+.panel { background: var(--surface); border: 1px solid var(--hair); border-radius: 20px; padding: 24px; margin-top: 16px; }
+.panel h3 { font-size: 17px; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+.panel .note { font-size: 14px; color: var(--ink-2); margin: 4px 0 0; }
+.chart svg { display: block; width: 100%; overflow: visible; }
+.chart text { font-family: var(--font); }
+.tick { fill: var(--ink-3); font-size: 12px; font-variant-numeric: tabular-nums; }
+.endlabel { fill: var(--ink-2); font-size: 13px; }
+.endlabel b, .endvalue { fill: var(--ink); font-weight: 600; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+details.table { margin-top: 16px; font-size: 14px; color: var(--ink-2); }
+details.table summary { cursor: pointer; width: fit-content; }
+details.table .scroll { max-height: 360px; overflow: auto; margin-top: 12px; }
+table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 4px 16px 4px 0; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--ink-3); font-weight: 500; position: sticky; top: 0; background: var(--surface); }
+
+/* tooltip */
+.tip { position: fixed; z-index: 50; pointer-events: none; background: rgba(28, 28, 31, 0.96); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px; padding: 12px 14px; font-size: 13px; line-height: 1.4; max-width: 340px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5); }
+.tip .t-head { color: var(--ink-2); margin-bottom: 6px; }
+.tip .t-row { display: flex; align-items: center; gap: 8px; }
+.tip .t-row i { width: 12px; height: 2px; border-radius: 1px; flex: none; }
+.tip .t-row b { font-weight: 600; font-variant-numeric: tabular-nums; min-width: 3.2em; }
+.tip .t-row span { color: var(--ink-2); }
+.tip .t-list { margin: 8px 0 0; padding: 8px 0 0; border-top: 1px solid var(--hair); color: var(--ink-2); }
+.tip .t-list div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 310px; }
+.tip .t-list em { font-style: normal; color: var(--ink); }
+
+/* river */
+.river-head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px; }
+.hud { position: sticky; top: 12px; z-index: 20; display: flex; justify-content: center; pointer-events: none; height: 0; }
+.hud div { background: rgba(22, 22, 24, 0.82); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border: 1px solid var(--hair); border-radius: 999px; padding: 8px 18px; font-size: 14px; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; height: fit-content; }
+.hud b { color: var(--ink); font-weight: 600; }
+.hud span + span::before { content: ""; display: inline-block; width: 1px; height: 12px; background: var(--axis); margin: 0 12px; vertical-align: -1px; }
+.river { position: relative; margin-top: 64px; }
+.river svg { position: absolute; left: 0; top: 0; width: 100%; overflow: visible; }
+.river .layer { transition: opacity 150ms ease-out; }
+.river .axis-label { fill: var(--ink-3); font-size: 12px; font-variant-numeric: tabular-nums; }
+.river .axis-month { fill: var(--ink); font-size: 13px; font-weight: 600; }
+.river .inlabel { fill: #ffffff; font-size: 12px; font-weight: 600; pointer-events: none; }
+.river .mark { fill: var(--ink); font-size: 12px; font-weight: 600; pointer-events: none; }
+.river .mark-bg { fill: rgba(0, 0, 0, 0.72); }
+.ms { position: absolute; background: var(--surface); border: 1px solid var(--hair); border-radius: 16px; padding: 16px; font-size: 14px; }
+.ms .when { display: flex; align-items: center; gap: 8px; color: var(--ink-2); font-size: 13px; }
+.ms .when i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.ms h4 { margin: 6px 0 0; font-size: 17px; line-height: 1.24; font-weight: 600; letter-spacing: -0.012em; text-wrap: balance; }
+.ms.major h4 { font-size: 21px; }
+.ms p { margin: 6px 0 0; color: var(--ink-2); line-height: 1.42; }
+.ms .by { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 12px; font-size: 13px; }
+.ms .refs { display: flex; flex-wrap: wrap; gap: 6px 10px; font-variant-numeric: tabular-nums; }
+.ms .by a { text-decoration: none; color: var(--ink-2); }
+.ms .by a:hover { color: var(--ink); }
+.ms .who { display: inline-flex; align-items: center; gap: 6px; color: var(--ink) !important; }
+.avatar { position: relative; border-radius: 50%; background: #2c2c30; flex: none; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; color: var(--ink-2); font-weight: 600; line-height: 1; text-transform: uppercase; }
+.avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.lane { position: absolute; }
+.lane a { position: absolute; display: block; line-height: 0; border-radius: 50%; box-shadow: 0 0 0 2px var(--page); }
+.lane-title { position: absolute; font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+.month-m { position: absolute; font-size: 15px; font-weight: 600; }
+
+/* people */
+.month-group { margin-top: 48px; }
+.month-group h3 { font-size: 21px; font-weight: 600; margin: 0; letter-spacing: -0.012em; }
+.month-group h3 span { color: var(--ink-3); font-weight: 400; margin-left: 8px; }
+.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(208px, 1fr)); gap: 8px; margin-top: 16px; }
+.month-group h3 a { color: inherit; text-decoration: underline; text-decoration-color: var(--ink-3); text-underline-offset: 3px; }
+.month-group h3 a:hover { text-decoration-color: var(--ink); }
+/* --w runs from 0 to 1 with the person's merged pull requests: outline, fill and count all brighten with it */
+.people a { --w: 0; display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; text-decoration: none; min-width: 0;
+  border: 1px solid rgba(255, 255, 255, calc(0.07 + 0.5 * var(--w))); background: rgba(255, 255, 255, calc(0.015 + 0.075 * var(--w)));
+  transition: background-color 150ms ease-out; }
+.people a:hover { background: rgba(255, 255, 255, calc(0.07 + 0.075 * var(--w))); }
+.people .n { font-size: 15px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.people .m { font-size: 13px; color: color-mix(in oklab, var(--ink) calc(var(--w) * 100%), var(--ink-3)); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.people div { min-width: 0; }
+
+footer.wrap { padding-top: 120px; padding-bottom: 80px; color: var(--ink-3); font-size: 13px; line-height: 1.5; }
+footer p { max-width: 76ch; margin: 0 0 8px; }
+footer a { color: var(--ink-2); }
+
+@media (max-width: 900px) {
+  .wrap { padding-left: 20px; padding-right: 20px; }
+  section { padding-top: 88px; }
+  .hero { padding-top: 64px; }
+  .duo { grid-template-columns: 1fr; }
+  .panel { padding: 16px; border-radius: 16px; }
+  .hud div { font-size: 12px; padding: 6px 12px; }
+  .hud span + span::before { margin: 0 8px; }
+  .hud .opt { display: none; }
+  .spacer { display: none; }
+  .people { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .people .m { overflow: hidden; text-overflow: ellipsis; }
+  .ms { padding: 12px; border-radius: 12px; }
+  .ms.major h4 { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="hero wrap">
+  <a class="repo" id="repo-link" href="https://github.com/RSPSApp/tsps">RSPSApp/tsps</a>
+  <h1 id="hero-title"></h1>
+  <p class="lede" id="hero-lede"></p>
+  <div class="hero-stream chart" id="hero-stream" role="img"></div>
+  <ul class="legend" id="hero-legend"></ul>
+</header>
+
+<main>
+  <section class="wrap" id="growth">
+    <h2 id="growth-title"></h2>
+    <p class="lede" id="growth-lede"></p>
+    <div class="bar">
+      <div class="seg" id="metric-tabs" role="group" aria-label="Measure"></div>
+      <span class="spacer"></span>
+      <div class="seg" id="mode-tabs" role="group" aria-label="Totals or daily rate"></div>
+      <div class="seg" id="scale-tabs" role="group" aria-label="Scale"></div>
+    </div>
+    <div class="panel">
+      <div class="chips" id="series-chips"></div>
+      <div class="chart" id="growth-chart" style="margin-top:16px"></div>
+      <details class="table"><summary>Weekly figures</summary><div class="scroll" id="growth-table"></div></details>
+    </div>
+    <div class="duo">
+      <div class="panel">
+        <h3>Median time from opening to merge</h3>
+        <p class="note" id="merge-note"></p>
+        <div class="chart" id="merge-chart" style="margin-top:20px"></div>
+      </div>
+      <div class="panel">
+        <h3>Merges by hour of the week, UTC</h3>
+        <p class="note" id="punch-note"></p>
+        <div class="chart" id="punch-chart" style="margin-top:20px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="river-section">
+    <div class="wrap">
+      <div class="river-head">
+        <div>
+          <h2 id="river-title"></h2>
+          <p class="lede" id="river-lede"></p>
+        </div>
+      </div>
+      <div class="bar">
+        <div class="seg" id="width-tabs" role="group" aria-label="Stream width"></div>
+        <ul class="legend" id="river-legend" style="margin:0"></ul>
+      </div>
+    </div>
+    <div class="hud" id="hud" hidden><div></div></div>
+    <div class="wrap"><div class="river" id="river"></div></div>
+  </section>
+
+  <section class="wrap" id="people-section">
+    <h2 id="people-title"></h2>
+    <p class="lede" id="people-lede"></p>
+    <div id="people"></div>
+  </section>
+</main>
+
+<footer class="wrap" id="footer"></footer>
+<div class="tip" id="tip" hidden></div>
+
+<script id="data" type="application/json">/*DATA*/</script>
+<script id="milestones" type="application/json">/*MILESTONES*/</script>
+<script>
+(() => {
+'use strict';
+const D = JSON.parse(document.getElementById('data').textContent);
+const MS = JSON.parse(document.getElementById('milestones').textContent);
+const N = D.days.length;
+const GH = 'https://github.com/';
+const REPO = GH + D.repo;
+const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const AREA = Object.fromEntries(D.areas.map((a) => [a.id, { ...a, color: css('--' + a.id) }]));
+const SERIES_COLORS = ['--s1', '--s2', '--s3', '--s4', '--s5'].map(css);
+
+// ---------- helpers
+const SVGNS = 'http://www.w3.org/2000/svg';
+function svg(tag, attrs, parent) {
+  const n = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) if (attrs[k] != null) n.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+function el(tag, props, parent) {
+  const n = document.createElement(tag);
+  if (props) for (const k in props) {
+    if (k === 'text') n.textContent = props[k];
+    else if (k === 'class') n.className = props[k];
+    else if (k === 'style') n.style.cssText = props[k];
+    else n.setAttribute(k, props[k]);
+  }
+  if (parent) parent.appendChild(n);
+  return n;
+}
+const $ = (id) => document.getElementById(id);
+const int = (n) => Math.round(n).toLocaleString('en-US');
+function compact(n) {
+  const a = Math.abs(n);
+  if (a >= 1e6) return (n / 1e6).toFixed(a >= 1e7 ? 1 : 2).replace(/\.?0+$/, '') + 'M';
+  if (a >= 1e4) return (n / 1e3).toFixed(a >= 1e5 ? 0 : 1).replace(/\.0$/, '') + 'K';
+  if (a >= 100 || Number.isInteger(n)) return int(n);
+  return n.toFixed(1);
+}
+const dateOf = (day) => new Date(day + 'T00:00:00Z');
+const fmtDay = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const fmtLong = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'long', timeZone: 'UTC' });
+const fmtFull = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const fmtMonth = new Intl.DateTimeFormat('en-GB', { month: 'long', timeZone: 'UTC' });
+const fmtMon = new Intl.DateTimeFormat('en-GB', { month: 'short', timeZone: 'UTC' });
+const dayIdx = (day) => Math.max(0, Math.min(N - 1, Math.round((dateOf(day) - dateOf(D.days[0])) / 864e5)));
+const sum = (a) => a.reduce((s, v) => s + v, 0);
+const cum = (a, base = 0) => { let s = base; return a.map((v) => (s += v)); };
+const diff = (a, base = 0) => a.map((v, i) => v - (i ? a[i - 1] : base));
+function smooth(a, r) {
+  return a.map((_, i) => {
+    let s = 0, w = 0;
+    for (let j = -r; j <= r; j++) {
+      const k = i + j;
+      if (k < 0 || k >= a.length) continue;
+      const wt = r + 1 - Math.abs(j);
+      s += a[k] * wt; w += wt;
+    }
+    return s / w;
+  });
+}
+function trailing(a, n) {
+  return a.map((_, i) => { let s = 0, c = 0; for (let j = Math.max(0, i - n + 1); j <= i; j++) { s += a[j]; c++; } return s / c; });
+}
+const monthStarts = D.days.map((d, i) => (d.endsWith('-01') ? i : -1)).filter((i) => i > 0);
+
+// colour: hex -> OKLCH so the stream can shift lightness, chroma and hue along time
+function hexToOklch(hex) {
+  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  const l = Math.cbrt(0.4122214708 * c[0] + 0.5363325363 * c[1] + 0.0514459929 * c[2]);
+  const m = Math.cbrt(0.2119034982 * c[0] + 0.6806995451 * c[1] + 0.1073969566 * c[2]);
+  const s = Math.cbrt(0.0883024619 * c[0] + 0.2817188376 * c[1] + 0.6299787005 * c[2]);
+  const L = 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s;
+  const A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s;
+  const B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
+  return [L, Math.hypot(A, B), (Math.atan2(B, A) * 180) / Math.PI];
+}
+function oklchToCss([L, C, H]) {
+  const h = (H * Math.PI) / 180, a = C * Math.cos(h), b = C * Math.sin(h);
+  const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  const lin = [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s];
+  const to = (v) => Math.round(255 * Math.max(0, Math.min(1, v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055)));
+  return `rgb(${to(lin[0])},${to(lin[1])},${to(lin[2])})`;
+}
+
+// ---------- tooltip
+const tip = $('tip');
+function showTip(evt, build) {
+  tip.replaceChildren();
+  build(tip);
+  tip.hidden = false;
+  const r = tip.getBoundingClientRect();
+  let x = evt.clientX + 16, y = evt.clientY + 16;
+  if (x + r.width > innerWidth - 8) x = evt.clientX - r.width - 16;
+  if (y + r.height > innerHeight - 8) y = evt.clientY - r.height - 16;
+  tip.style.left = Math.max(8, x) + 'px';
+  tip.style.top = Math.max(8, y) + 'px';
+}
+const hideTip = () => { tip.hidden = true; };
+function tipRow(parent, color, value, name) {
+  const row = el('div', { class: 't-row' }, parent);
+  el('i', { style: `background:${color}` }, row);
+  el('b', { text: value }, row);
+  el('span', { text: name }, row);
+}
+function segmented(host, options, value, onChange) {
+  host.replaceChildren();
+  const buttons = options.map((o) => {
+    const b = el('button', { type: 'button', text: o.label, 'aria-pressed': String(o.id === value) }, host);
+    b.addEventListener('click', () => {
+      if (b.disabled) return;
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      onChange(o.id);
+    });
+    return b;
+  });
+  return buttons;
+}
+function avatar(src, size, login) {
+  const box = el('span', { class: 'avatar', style: `width:${size}px;height:${size}px;font-size:${Math.round(size * 0.44)}px`, 'aria-hidden': 'true', text: (login || '?').replace(/[^a-z0-9]/gi, '').slice(0, 1) });
+  if (src) {
+    const img = el('img', { alt: '', loading: 'lazy', decoding: 'async', src: src + (src.includes('?') ? '&' : '?') + 's=' + size * 2 }, box);
+    img.addEventListener('error', () => img.remove());
+  }
+  return box;
+}
+function niceTicks(max, target = 4) {
+  if (max <= 0) return [0, 1];
+  const raw = max / target, mag = 10 ** Math.floor(Math.log10(raw)), f = raw / mag;
+  const step = (f < 1.5 ? 1 : f < 3.5 ? 2 : f < 7.5 ? 5 : 10) * mag;
+  const out = [];
+  for (let v = 0; v <= max + step * 0.999; v += step) out.push(+v.toPrecision(12));
+  return out;
+}
+function onResize(fn) {
+  let w = innerWidth, t;
+  addEventListener('resize', () => { if (innerWidth === w) return; w = innerWidth; clearTimeout(t); t = setTimeout(fn, 120); });
+}
+
+// ---------- derived series
+const cumMerged = cum(D.prMerged);
+const written = D.loc.code.map((v, i) => v + D.loc.tests[i]);
+const cumPeople = cum(D.contribNew, D.base.contributors);
+const totalWritten = written[N - 1];
+const halfDay = cumMerged.findIndex((v) => v >= cumMerged[N - 1] / 2);
+const peakDay = D.prMerged.indexOf(Math.max(...D.prMerged));
+const areaTotals = (src) => D.days.map((_, i) => D.areas.reduce((s, a) => s + src[a.id][i], 0));
+
+// ---------- hero
+$('hero-title').textContent = `${int(D.totals.merged)} pull requests merged in ${N} days.`;
+{
+  const p = $('hero-lede');
+  p.append('Since the repository opened on ' + fmtFull.format(dateOf(D.start)) + ', ');
+  el('b', { text: `${int(cumPeople[N - 1])} contributors` }, p);
+  p.append(' have grown it to ');
+  el('b', { text: `${compact(totalWritten)} lines of code and tests` }, p);
+  p.append(` across ${int(D.totals.commits)} commits.`);
+}
+function legend(host, onHover) {
+  host.replaceChildren();
+  for (const a of D.areas) {
+    const li = el('li', null, host);
+    el('i', { style: `background:${AREA[a.id].color}` }, li);
+    li.append(a.name);
+    if (onHover) {
+      li.addEventListener('pointerenter', () => onHover(a.id));
+      li.addEventListener('pointerleave', () => onHover(null));
+    }
+  }
+}
+legend($('hero-legend'));
+
+// stacked, centred layers for one orientation: returns per-area [lo, hi] offsets per day
+function stack(src, scale) {
+  const sm = Object.fromEntries(D.areas.map((a) => [a.id, smooth(src[a.id], 1)]));
+  const total = D.days.map((_, i) => D.areas.reduce((s, a) => s + sm[a.id][i], 0));
+  const max = Math.max(...total);
+  const layers = {};
+  const acc = total.map((t) => (-t / 2) * (scale / max));
+  for (const a of D.areas) {
+    layers[a.id] = sm[a.id].map((v, i) => { const lo = acc[i]; acc[i] += v * (scale / max); return [lo, acc[i]]; });
+  }
+  return { layers, total, max };
+}
+function drawHero() {
+  const host = $('hero-stream');
+  host.replaceChildren();
+  const W = host.clientWidth, H = Math.max(160, Math.min(300, W * 0.22)), axis = 28;
+  const s = svg('svg', { viewBox: `0 0 ${W} ${H + axis}`, height: H + axis }, host);
+  host.setAttribute('aria-label', 'Changes landed on main per day since the repository opened, by area of the code base');
+  const { layers } = stack(D.areaLand, H - 8);
+  const x = (i) => (i / (N - 1)) * W, mid = H / 2;
+  for (const a of D.areas) {
+    const pts = layers[a.id];
+    let d = '';
+    for (let i = 0; i < N; i++) {
+      const X = x(i), Y = mid + pts[i][0];
+      if (!i) d += `M${X},${Y}`;
+      else { const px = x(i - 1), m = (px + X) / 2; d += `C${m},${mid + pts[i - 1][0]} ${m},${Y} ${X},${Y}`; }
+    }
+    for (let i = N - 1; i >= 0; i--) {
+      const X = x(i), Y = mid + pts[i][1];
+      if (i === N - 1) d += `L${X},${Y}`;
+      else { const px = x(i + 1), m = (px + X) / 2; d += `C${m},${mid + pts[i + 1][1]} ${m},${Y} ${X},${Y}`; }
+    }
+    svg('path', { d: d + 'Z', fill: AREA[a.id].color, stroke: css('--page'), 'stroke-width': 1 }, s);
+  }
+  svg('line', { x1: 0, x2: W, y1: H + 4, y2: H + 4, stroke: css('--grid') }, s);
+  [0, ...monthStarts].forEach((i) => {
+    const t = svg('text', { x: Math.min(x(i), W - 40), y: H + 22, class: 'tick' }, s);
+    t.textContent = i ? (W < 560 ? fmtMon : fmtMonth).format(dateOf(D.days[i])) : fmtDay.format(dateOf(D.days[0]));
+  });
+}
+
+// ---------- growth chart
+const metrics = {
+  code: {
+    label: 'Lines', unit: 'lines',
+    series: [
+      { id: 'code', name: 'Code', flow: diff(D.loc.code, D.base.code), base: D.base.code },
+      { id: 'tests', name: 'Tests', flow: diff(D.loc.tests, D.base.tests), base: D.base.tests },
+      { id: 'docs', name: 'Docs', flow: diff(D.loc.docs, D.base.docs), base: D.base.docs },
+      { id: 'data', name: 'Data and generated files', flow: diff(D.loc.data, D.base.data), base: D.base.data, off: true },
+    ],
+  },
+  prs: {
+    label: 'Pull requests', unit: 'pull requests',
+    series: [
+      { id: 'opened', name: 'Opened', flow: D.prOpened, base: 0 },
+      { id: 'merged', name: 'Merged', flow: D.prMerged, base: 0 },
+      { id: 'closed', name: 'Closed without merging', flow: D.prClosed, base: 0 },
+    ],
+  },
+  commits: { label: 'Commits', unit: 'commits', series: [{ id: 'commits', name: 'Commits', flow: D.commits, base: D.base.commits }] },
+  people: {
+    label: 'Contributors', unit: 'people',
+    series: [
+      { id: 'all', name: 'Contributors to date', flow: D.contribNew, base: D.base.contributors, dailyName: 'New contributors' },
+      { id: 'active', name: 'Merged a pull request in the past 7 days', level: D.active7 },
+    ],
+  },
+  issues: {
+    label: 'Issues', unit: 'issues',
+    series: [
+      { id: 'opened', name: 'Opened', flow: D.issuesOpened, base: 0 },
+      { id: 'closed', name: 'Closed', flow: D.issuesClosed, base: 0 },
+      { id: 'open', name: 'Open at the time', level: cum(D.issuesOpened.map((v, i) => v - D.issuesClosed[i])) },
+    ],
+  },
+  community: {
+    label: 'Stars and forks', unit: '',
+    series: [
+      { id: 'forks', name: 'Forks', flow: D.forks, base: 0 },
+      { id: 'stars', name: 'Stars', flow: D.stars, base: 0 },
+    ],
+  },
+  compare: {
+    label: 'Compare', unit: '% of today', percent: true,
+    series: [
+      { id: 'written', name: 'Lines of code and tests', level: written.map((v) => (v / totalWritten) * 100) },
+      { id: 'merged', name: 'Merged pull requests', level: cumMerged.map((v) => (v / cumMerged[N - 1]) * 100) },
+      { id: 'commits', name: 'Commits', level: cum(D.commits, D.base.commits).map((v, _, a) => (v / a[N - 1]) * 100) },
+      { id: 'people', name: 'Contributors', level: cumPeople.map((v) => (v / cumPeople[N - 1]) * 100) },
+      { id: 'issues', name: 'Issues opened', level: cum(D.issuesOpened).map((v, _, a) => (v / a[N - 1]) * 100) },
+    ],
+  },
+};
+for (const m of Object.values(metrics)) m.series.forEach((s, i) => { s.color = SERIES_COLORS[i]; s.on = !s.off; });
+const state = { metric: 'code', mode: 'total', scale: 'linear' };
+
+function seriesValues(s) {
+  if (s.level) return s.level;
+  return state.mode === 'total' ? cum(s.flow, s.base) : trailing(s.flow, 7);
+}
+function seriesName(s) {
+  return state.mode === 'daily' && s.dailyName ? s.dailyName : s.name;
+}
+function drawGrowth() {
+  const m = metrics[state.metric];
+  const host = $('growth-chart');
+  host.replaceChildren();
+  const W = host.clientWidth, wide = W >= 720;
+  const H = wide ? 440 : 300;
+  const labelled = wide && !m.percent; // every compare line ends at 100%, so the chips name them instead
+  const pad = { l: 8, r: labelled ? 220 : 12, t: 20, b: 30 };
+  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': `${m.label} since ${fmtFull.format(dateOf(D.start))}` }, host);
+  const shown = m.series.filter((x) => x.on).map((x) => ({ ...x, v: seriesValues(x), label: seriesName(x) }));
+  const log = state.scale === 'log' && state.mode === 'total' && !m.percent;
+  let max = Math.max(1, ...shown.flatMap((x) => x.v));
+  let min = Math.min(0, ...shown.flatMap((x) => x.v));
+  const x = (i) => pad.l + (i / (N - 1)) * (W - pad.l - pad.r);
+  let y, ticks;
+  if (log) {
+    const lo = Math.max(1, Math.min(...shown.flatMap((x) => x.v.filter((v) => v > 0))));
+    const a = Math.floor(Math.log10(lo)), b = Math.ceil(Math.log10(max));
+    y = (v) => pad.t + (1 - (Math.log10(Math.max(v, 10 ** a)) - a) / Math.max(1, b - a)) * (H - pad.t - pad.b);
+    ticks = Array.from({ length: b - a + 1 }, (_, k) => 10 ** (a + k));
+  } else {
+    ticks = m.percent ? [0, 25, 50, 75, 100] : niceTicks(max);
+    max = ticks[ticks.length - 1];
+    if (min < 0) { const down = niceTicks(-min, 2); min = -down[down.length - 1]; ticks = [min, ...ticks]; }
+    y = (v) => pad.t + (1 - (v - min) / (max - min)) * (H - pad.t - pad.b);
+  }
+  const right = W - pad.r;
+  for (const t of ticks) {
+    svg('line', { x1: pad.l, x2: right, y1: y(t), y2: y(t), stroke: t === 0 && min < 0 ? css('--axis') : css('--grid') }, s);
+    const tx = svg('text', { x: pad.l, y: y(t) - 6, class: 'tick' }, s);
+    tx.textContent = m.percent ? t + '%' : compact(t);
+  }
+  [0, ...monthStarts].forEach((i) => {
+    svg('line', { x1: x(i), x2: x(i), y1: H - pad.b, y2: H - pad.b + 5, stroke: css('--axis') }, s);
+    const t = svg('text', { x: x(i) + (i ? 6 : 0), y: H - 8, class: 'tick' }, s);
+    t.textContent = i ? (W < 560 ? fmtMon : fmtMonth).format(dateOf(D.days[i])) : fmtDay.format(dateOf(D.days[0]));
+  });
+  const path = (v) => v.map((val, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(val).toFixed(1)}`).join('');
+  if (shown.length === 1 && !log) {
+    svg('path', { d: `${path(shown[0].v)}L${x(N - 1)},${y(Math.max(min, 0))}L${x(0)},${y(Math.max(min, 0))}Z`, fill: shown[0].color, opacity: 0.1 }, s);
+  }
+  for (const sr of shown) svg('path', { d: path(sr.v), fill: 'none', stroke: sr.color, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, s);
+  const fmtVal = (v) => (m.percent ? Math.round(v) + '%' : state.mode === 'daily' && !Number.isInteger(v) ? (Math.abs(v) >= 100 ? int(v) : v.toFixed(1)) : int(v));
+  // end markers and labels
+  const ends = shown.map((sr) => ({ sr, y: y(sr.v[N - 1]) })).sort((a, b) => a.y - b.y);
+  ends.forEach((e) => (e.ly = e.y));
+  for (let k = 1; k < ends.length; k++) ends[k].ly = Math.max(ends[k].ly, ends[k - 1].ly + 34);
+  const overflow = ends.length ? ends[ends.length - 1].ly - (H - pad.b) : 0;
+  if (overflow > 0) for (let k = ends.length - 1; k >= 0; k--) { ends[k].ly -= overflow; if (k && ends[k].ly - ends[k - 1].ly >= 34) break; }
+  for (const e of ends) {
+    svg('circle', { cx: x(N - 1), cy: e.y, r: 5, fill: e.sr.color, stroke: css('--surface'), 'stroke-width': 2 }, s);
+    if (!labelled) continue;
+    if (Math.abs(e.ly - e.y) > 3) svg('path', { d: `M${x(N - 1) + 8},${e.y}L${x(N - 1) + 18},${e.ly}`, stroke: css('--axis'), fill: 'none' }, s);
+    const v = svg('text', { x: x(N - 1) + 22, y: e.ly - 2, class: 'endlabel endvalue' }, s);
+    v.textContent = fmtVal(e.sr.v[N - 1]);
+    const t = svg('text', { x: x(N - 1) + 22, y: e.ly + 14, class: 'endlabel' }, s);
+    t.textContent = e.sr.label.length > 30 ? e.sr.label.slice(0, 29) + '…' : e.sr.label;
+  }
+  // hover layer
+  const cross = svg('line', { y1: pad.t, y2: H - pad.b, stroke: css('--ink-3'), visibility: 'hidden' }, s);
+  const dots = shown.map((sr) => svg('circle', { r: 4, fill: sr.color, stroke: css('--surface'), 'stroke-width': 2, visibility: 'hidden' }, s));
+  const hit = svg('rect', { x: pad.l, y: 0, width: right - pad.l, height: H, fill: 'transparent', style: 'cursor:pointer' }, s);
+  const at = (evt) => {
+    const r = s.getBoundingClientRect();
+    return Math.max(0, Math.min(N - 1, Math.round(((evt.clientX - r.left - pad.l) / (right - pad.l)) * (N - 1))));
+  };
+  hit.addEventListener('pointermove', (evt) => {
+    const i = at(evt);
+    cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('visibility', 'visible');
+    shown.forEach((sr, k) => { dots[k].setAttribute('cx', x(i)); dots[k].setAttribute('cy', y(sr.v[i])); dots[k].setAttribute('visibility', 'visible'); });
+    showTip(evt, (t) => {
+      el('div', { class: 't-head', text: fmtLong.format(dateOf(D.days[i])) + (state.mode === 'daily' && !m.percent ? ' · 7-day average' : '') }, t);
+      for (const sr of shown) tipRow(t, sr.color, fmtVal(sr.v[i]), sr.label);
+    });
+  });
+  hit.addEventListener('pointerleave', () => { cross.setAttribute('visibility', 'hidden'); dots.forEach((d) => d.setAttribute('visibility', 'hidden')); hideTip(); });
+  hit.addEventListener('click', (evt) => river.scrollToDay(at(evt)));
+
+  // table twin
+  const tbl = el('table');
+  const head = el('tr', null, el('thead', null, tbl));
+  el('th', { text: 'Week of' }, head);
+  shown.forEach((sr) => el('th', { text: sr.label }, head));
+  const body = el('tbody', null, tbl);
+  for (let i = 0; i < N; i += 7) {
+    const j = Math.min(N - 1, i + 6);
+    const tr = el('tr', null, body);
+    el('td', { text: fmtDay.format(dateOf(D.days[i])) }, tr);
+    shown.forEach((sr) => el('td', { text: fmtVal(sr.v[j]) }, tr));
+  }
+  $('growth-table').replaceChildren(tbl);
+}
+function drawChips() {
+  const m = metrics[state.metric];
+  const host = $('series-chips');
+  host.replaceChildren();
+  if (m.series.length < 2) return;
+  for (const sr of m.series) {
+    const b = el('button', { type: 'button', class: 'chip', 'aria-pressed': String(sr.on) }, host);
+    el('i', { style: `background:${sr.color}` }, b);
+    b.append(seriesName(sr));
+    b.addEventListener('click', () => {
+      if (sr.on && m.series.filter((x) => x.on).length === 1) return;
+      sr.on = !sr.on;
+      b.setAttribute('aria-pressed', String(sr.on));
+      drawGrowth();
+    });
+  }
+}
+let modeButtons, scaleButtons;
+function syncControls() {
+  const m = metrics[state.metric];
+  modeButtons.forEach((b) => (b.disabled = !!m.percent));
+  scaleButtons.forEach((b) => (b.disabled = !!m.percent || state.mode === 'daily'));
+}
+segmented($('metric-tabs'), Object.entries(metrics).map(([id, m]) => ({ id, label: m.label })), state.metric, (id) => { state.metric = id; syncControls(); drawChips(); drawGrowth(); });
+modeButtons = segmented($('mode-tabs'), [{ id: 'total', label: 'Total' }, { id: 'daily', label: 'Per day' }], state.mode, (id) => { state.mode = id; syncControls(); drawChips(); drawGrowth(); });
+scaleButtons = segmented($('scale-tabs'), [{ id: 'linear', label: 'Linear' }, { id: 'log', label: 'Log' }], state.scale, (id) => { state.scale = id; drawGrowth(); });
+$('growth-title').textContent = `Half of the pull requests landed in the last ${N - 1 - halfDay} days.`;
+{
+  const p = $('growth-lede');
+  p.append(`The repository took ${halfDay} days to reach its first ${int(cumMerged[halfDay])} merged pull requests. The busiest day so far was `);
+  el('b', { text: fmtDay.format(dateOf(D.days[peakDay])) }, p);
+  p.append(`, with ${int(D.prMerged[peakDay])} merges.`);
+}
+
+// ---------- merge time
+function drawMergeTime() {
+  const host = $('merge-chart');
+  host.replaceChildren();
+  const rows = D.mergeTime.filter((w) => w.n >= 5);
+  const W = host.clientWidth, H = 220, pad = { l: 8, r: 8, t: 16, b: 28 };
+  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': 'Median hours from opening a pull request to merging it, by week' }, host);
+  const ticks = niceTicks(Math.max(...rows.map((w) => w.p50)), 3);
+  const max = ticks[ticks.length - 1];
+  const y = (v) => pad.t + (1 - v / max) * (H - pad.t - pad.b);
+  const band = (W - pad.l - pad.r) / rows.length, bw = Math.min(24, band - 2);
+  for (const t of ticks) {
+    svg('line', { x1: pad.l, x2: W - pad.r, y1: y(t), y2: y(t), stroke: t ? css('--grid') : css('--axis') }, s);
+    if (t) svg('text', { x: pad.l, y: y(t) - 6, class: 'tick' }, s).textContent = `${compact(t)} h`;
+  }
+  rows.forEach((w, k) => {
+    const cx = pad.l + band * (k + 0.5), top = y(w.p50), h = Math.max(1, H - pad.b - top), r = Math.min(4, h);
+    const bar = svg('path', { d: `M${cx - bw / 2},${H - pad.b}v${-(h - r)}q0,${-r} ${r},${-r}h${bw - 2 * r}q${r},0 ${r},${r}v${h - r}Z`, fill: SERIES_COLORS[0] }, s);
+    const hit = svg('rect', { x: cx - band / 2, y: pad.t, width: band, height: H - pad.t - pad.b, fill: 'transparent' }, s);
+    hit.addEventListener('pointermove', (evt) => {
+      bar.setAttribute('opacity', 0.75);
+      showTip(evt, (t) => {
+        el('div', { class: 't-head', text: 'Week of ' + fmtDay.format(dateOf(w.week)) }, t);
+        tipRow(t, SERIES_COLORS[0], hours(w.p50), 'median');
+        tipRow(t, 'transparent', hours(w.p90), '9 in 10 merged within');
+        tipRow(t, 'transparent', int(w.n), 'merged');
+      });
+    });
+    hit.addEventListener('pointerleave', () => { bar.removeAttribute('opacity'); hideTip(); });
+    const d = dateOf(w.week);
+    if (k === 0 || d.getUTCDate() <= 7) svg('text', { x: cx - bw / 2, y: H - 8, class: 'tick' }, s).textContent = k === 0 ? fmtDay.format(d) : fmtMon.format(d);
+  });
+  $('merge-note').textContent = `Half of all pull requests merged within ${hours(D.mergeOverall.p50)} of being opened, and 9 in 10 within ${hours(D.mergeOverall.p90)}.`;
+}
+function hours(h) {
+  if (h < 1) return Math.max(1, Math.round(h * 60)) + ' min';
+  if (h < 48) return (h < 10 ? h.toFixed(1) : Math.round(h)) + ' h';
+  return (h / 24).toFixed(1) + ' days';
+}
+
+// ---------- punch card (sequential, one hue)
+function drawPunch() {
+  const host = $('punch-chart');
+  host.replaceChildren();
+  const names = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const W = host.clientWidth, left = 40, gap = 2;
+  const cell = (W - left) / 24, H = 7 * Math.min(cell, 28) + 24, ch = Math.min(cell, 28);
+  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': 'Merged pull requests by weekday and hour, UTC' }, host);
+  const max = Math.max(...D.punch.flat());
+  const [, C, Hh] = hexToOklch(SERIES_COLORS[0]);
+  let best = [0, 0];
+  D.punch.forEach((row, d) => {
+    svg('text', { x: 0, y: d * ch + ch / 2 + 4, class: 'tick' }, s).textContent = names[d];
+    row.forEach((v, h) => {
+      if (v > D.punch[best[0]][best[1]]) best = [d, h];
+      const t = Math.sqrt(v / max);
+      const r = svg('rect', { x: left + h * cell + gap / 2, y: d * ch + gap / 2, width: cell - gap, height: ch - gap, rx: 3, fill: oklchToCss([0.2 + 0.55 * t, C * (0.25 + 0.75 * t), Hh]) }, s);
+      r.addEventListener('pointermove', (evt) => showTip(evt, (tp) => {
+        el('div', { class: 't-head', text: `${names[d]} ${String(h).padStart(2, '0')}:00 to ${String((h + 1) % 24).padStart(2, '0')}:00 UTC` }, tp);
+        tipRow(tp, SERIES_COLORS[0], int(v), 'merged');
+      }));
+      r.addEventListener('pointerleave', hideTip);
+    });
+  });
+  for (let h = 0; h < 24; h += 6) svg('text', { x: left + h * cell, y: 7 * ch + 18, class: 'tick' }, s).textContent = String(h).padStart(2, '0') + ':00';
+  const wk = D.punch.slice(5).flat().reduce((a, b) => a + b, 0), tot = D.punch.flat().reduce((a, b) => a + b, 0);
+  $('punch-note').textContent = `${Math.round((wk / tot) * 100)}% of merges happen at the weekend. The busiest hour is ${names[best[0]]} ${String(best[1]).padStart(2, '0')}:00.`;
+}
+
+// ---------- river
+const river = (() => {
+  const host = $('river');
+  const hud = $('hud');
+  let widthBy = 'land';
+  let geo = null;
+  let highlight = null;
+  const src = () => (widthBy === 'land' ? D.areaLand : D.areaLines);
+  const dayPeople = (() => { const m = {}; D.contributors.forEach((p) => { if (p.first >= D.start) (m[p.first] ||= []).push(p); }); return m; })();
+
+  function buildCards(side) {
+    return MS.map((m) => {
+      const area = AREA[m.area] || AREA.platform;
+      const card = el('article', { class: 'ms' + (m.kind === 'milestone' ? ' major' : ''), style: `width:${side}px;visibility:hidden` }, host);
+      const when = el('div', { class: 'when' }, card);
+      el('i', { style: `background:${area.color}` }, when);
+      when.append(`${fmtDay.format(dateOf(m.date))} · ${area.name}`);
+      el('h4', { text: m.headline }, card);
+      el('p', { text: m.summary }, card);
+      const by = el('div', { class: 'by' }, card);
+      (m.people || []).slice(0, 3).forEach((login) => {
+        const a = el('a', { class: 'who', href: GH + login }, by);
+        const person = D.contributors.find((p) => p.login === login);
+        a.appendChild(avatar(person && person.avatar, 18, login));
+        a.append(login);
+      });
+      const refs = el('span', { class: 'refs' }, by);
+      (m.prs || []).slice(0, 4).forEach((num) => el('a', { href: `${REPO}/pull/${num}`, text: '#' + num }, refs));
+      if ((m.prs || []).length > 4) el('span', { text: `and ${m.prs.length - 4} more`, style: 'color:var(--ink-3)' }, refs);
+      (m.commits || []).slice(0, 2).forEach((sha) => el('a', { href: `${REPO}/commit/${sha}`, text: sha.slice(0, 7) }, refs));
+      return { m, i: dayIdx(m.date), card, h: card.offsetHeight };
+    });
+  }
+  function draw() {
+    host.replaceChildren();
+    const W = host.clientWidth;
+    const wide = W >= 900;
+    const laneL = wide ? 72 : 0, laneR = wide ? 72 : 0;
+    const half = wide ? Math.min(250, W * 0.19) : 26;
+    const cx = wide ? W / 2 : half + 4;
+    const gap = wide ? 28 : 16;
+    const side = wide ? Math.max(220, Math.min(340, W / 2 - half - 36 - laneL)) : W - (cx + half + gap);
+    const cards = buildCards(side);
+    const pace = smooth(areaTotals(D.areaLand), 3);
+    const paceMax = Math.max(...pace);
+    // the busier the day, the more room it gets: the axis stretches as the project speeds up.
+    // Days also grow enough to seat the cards that belong to them.
+    const room = new Array(N).fill(0);
+    for (const c of cards) room[c.i] += (c.h + 14) / (wide ? 2 : 1);
+    const seat = smooth(room, 2);
+    const dayH = pace.map((v, i) => Math.max((wide ? 30 : 26) + (wide ? 96 : 60) * Math.sqrt(v / paceMax), seat[i] * 1.08));
+    const top = 24;
+    const y0 = cum(dayH, top).map((v, i) => v - dayH[i]);
+    const yc = y0.map((v, i) => v + dayH[i] / 2);
+    const H = y0[N - 1] + dayH[N - 1] + 72;
+    const { layers, total, max } = stack(src(), half * 2);
+    host.style.height = H + 'px';
+    const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': 'Merged work per day from the opening of the repository to today, by area' }, host);
+    host.insertBefore(s, host.firstChild);
+    const defs = svg('defs', null, s);
+
+    // month rules and the date axis
+    [0, ...monthStarts].forEach((i) => {
+      svg('line', { x1: 0, x2: W, y1: y0[i], y2: y0[i], stroke: css('--grid') }, s);
+      if (wide) svg('text', { x: 0, y: y0[i] + 22, class: 'axis-month' }, s).textContent = i ? fmtMonth.format(dateOf(D.days[i])) : fmtDay.format(dateOf(D.days[0]));
+    });
+    if (wide) {
+      for (let i = 0; i < N; i++) {
+        const d = dateOf(D.days[i]);
+        if (d.getUTCDay() !== 1 || d.getUTCDate() === 1 || i === 0) continue;
+        if ([0, ...monthStarts].some((m) => Math.abs(y0[m] - y0[i]) < 34)) continue;
+        svg('text', { x: 0, y: y0[i] + 4, class: 'axis-label' }, s).textContent = fmtDay.format(d);
+        svg('line', { x1: 48, x2: 60, y1: y0[i], y2: y0[i], stroke: css('--axis') }, s);
+      }
+    }
+
+    // layers
+    const vol = smooth(total, 2).map((v) => Math.sqrt(v / max));
+    const paths = {};
+    const edge = (pts, k, rev) => {
+      let d = '';
+      const order = rev ? [...Array(N).keys()].reverse() : [...Array(N).keys()];
+      order.forEach((i, n) => {
+        const X = cx + pts[i][k], Y = yc[i];
+        if (!n) { d += rev ? `L${X},${H - 40}L${X},${Y}` : `M${cx},${top - 16}C${cx},${Y - 8} ${X},${top} ${X},${Y}`; return; }
+        const p = order[n - 1], m = (yc[p] + Y) / 2;
+        d += `C${cx + pts[p][k]},${m} ${X},${m} ${X},${Y}`;
+      });
+      return d + (rev ? `C${cx + pts[0][k]},${top} ${cx},${yc[0] - 8} ${cx},${top - 16}Z` : `L${cx + pts[N - 1][k]},${H - 40}`);
+    };
+    for (const a of D.areas) {
+      const [L, C, Hh] = hexToOklch(AREA[a.id].color);
+      const g = svg('linearGradient', { id: 'g-' + a.id, gradientUnits: 'userSpaceOnUse', x1: 0, y1: 0, x2: 0, y2: H }, defs);
+      for (let i = 0; i < N; i += 1) {
+        const t = i / (N - 1);
+        svg('stop', { offset: (yc[i] / H).toFixed(4), 'stop-color': oklchToCss([L - 0.08 + 0.1 * vol[i], C * (0.58 + 0.44 * vol[i]), Hh - 9 + 18 * t]) }, g);
+      }
+      paths[a.id] = svg('path', { class: 'layer', d: edge(layers[a.id], 0, false) + edge(layers[a.id], 1, true), fill: `url(#g-${a.id})`, stroke: css('--page'), 'stroke-width': 1 }, s);
+    }
+    // names inside the ribbons, where each is widest
+    D.areas.forEach((a, k) => {
+      const pts = layers[a.id];
+      const label = a.name.split(/,| and /)[0];
+      const need = label.length * 7.4 + 20;
+      let last = -1e9;
+      for (let i = 4; i < N - 2; i++) {
+        const fits = Math.min(pts[i - 1][1] - pts[i - 1][0], pts[i][1] - pts[i][0], pts[i + 1][1] - pts[i + 1][0]) > need;
+        if (!fits || yc[i] - last < 620) continue;
+        if (last < -1e8 && (i + k * 3) % 8 > 1) { /* stagger the first label of each ribbon */ }
+        svg('text', { x: cx + (pts[i][0] + pts[i][1]) / 2, y: yc[i] + 4 + (k % 3) * 22, 'text-anchor': 'middle', class: 'inlabel' }, s).textContent = label;
+        last = yc[i];
+      }
+    });
+    // counters crossed along the way
+    const marks = [];
+    for (const step of [100, 500, 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000]) {
+      const i = cumMerged.findIndex((v) => v >= step);
+      if (i > 0) marks.push({ i, text: wide ? `${int(step)}th pull request` : `${int(step)}th` });
+    }
+    for (const mk of marks) {
+      const w = total[mk.i] * ((half * 2) / max);
+      const tw = mk.text.length * 6.6 + 16;
+      const g = svg('g', null, s);
+      svg('line', { x1: cx - w / 2 - 6, x2: cx + w / 2 + 6, y1: y0[mk.i], y2: y0[mk.i], stroke: 'rgba(255,255,255,0.55)' }, g);
+      svg('rect', { x: cx - tw / 2, y: y0[mk.i] - 10, width: tw, height: 20, rx: 10, class: 'mark-bg' }, g);
+      svg('text', { x: cx, y: y0[mk.i] + 4, 'text-anchor': 'middle', class: 'mark' }, g).textContent = mk.text;
+    }
+    const endT = svg('text', { x: cx, y: H - 16, 'text-anchor': 'middle', class: 'axis-label' }, s);
+    endT.textContent = fmtFull.format(dateOf(D.days[N - 1]));
+
+    const halfAt = (ya, yb) => {
+      let m = 0;
+      for (let i = 0; i < N; i++) if (y0[i] + dayH[i] >= ya && y0[i] <= yb) m = Math.max(m, (total[i] * ((half * 2) / max)) / 2);
+      if (wide) for (const mk of marks) if (y0[mk.i] > ya - 14 && y0[mk.i] < yb + 14) m = Math.max(m, (mk.text.length * 6.6 + 16) / 2 - 16);
+      return m;
+    };
+
+    // new contributors lane
+    if (wide) {
+      const lane = el('div', { class: 'lane', style: `right:0;top:0;width:${laneR}px;height:${H}px` }, host);
+      el('div', { class: 'lane-title', text: 'First merge', style: 'right:0;top:-22px' }, host);
+      let lastBottom = -1e9;
+      for (let i = 0; i < N; i++) {
+        const list = dayPeople[D.days[i]];
+        if (!list) continue;
+        const yy = Math.max(yc[i] - 11, lastBottom + 4);
+        list.slice(0, 4).forEach((p, k) => {
+          const a = el('a', { href: GH + p.login, 'aria-label': p.login, style: `right:${k * 15}px;top:${yy}px;z-index:${5 - k}` }, lane);
+          a.appendChild(avatar(p.avatar, 22, p.login));
+          a.addEventListener('pointermove', (evt) => showTip(evt, (t) => {
+            el('div', { class: 't-head', text: fmtLong.format(dateOf(D.days[i])) }, t);
+            list.forEach((q) => tipRow(t, 'transparent', '@' + q.login, q.prs ? `${int(q.prs)} merged since` : 'committed'));
+          }));
+          a.addEventListener('pointerleave', hideTip);
+        });
+        lastBottom = yy + 22;
+      }
+    }
+
+    // milestone cards: each goes to the side with more room, then runs of stacked cards
+    // slide up so they straddle their dates instead of trailing them
+    const bottoms = { l: top, r: top };
+    const cols = { l: [], r: [] };
+    for (const c of cards) {
+      c.want = yc[c.i] - 26;
+      let sd = 'r';
+      if (wide) {
+        const tl = Math.max(c.want, bottoms.l + 12), tr = Math.max(c.want, bottoms.r + 12);
+        sd = tl < tr ? 'l' : tr < tl ? 'r' : bottoms.l <= bottoms.r ? 'l' : 'r';
+      }
+      c.side = sd;
+      c.top = Math.max(c.want, bottoms[sd] + 12);
+      bottoms[sd] = c.top + c.h;
+      cols[sd].push(c);
+    }
+    for (const col of Object.values(cols)) {
+      for (let k = 0; k < col.length; ) {
+        let e = k;
+        while (e + 1 < col.length && col[e + 1].top - (col[e].top + col[e].h) < 13) e++;
+        const run = col.slice(k, e + 1);
+        const drift = run.reduce((t, c) => t + (c.top - c.want), 0) / run.length;
+        const floor = k ? col[k - 1].top + col[k - 1].h + 12 : top;
+        const shift = Math.max(0, Math.min(drift, run[0].top - floor));
+        run.forEach((c) => (c.top -= shift));
+        k = e + 1;
+      }
+    }
+    const wires = svg('g', { fill: 'none', stroke: 'rgba(255,255,255,0.28)' }, s);
+    let lowest = H;
+    for (const c of cards) {
+      const hw = wide ? halfAt(c.top, c.top + c.h) : half;
+      const left = c.side === 'r' ? cx + hw + gap : cx - hw - gap - side;
+      c.card.style.left = left + 'px';
+      c.card.style.top = c.top + 'px';
+      c.card.style.visibility = '';
+      lowest = Math.max(lowest, c.top + c.h + 40);
+      const sx = cx + (c.side === 'r' ? 1 : -1) * ((total[c.i] * ((half * 2) / max)) / 2 + 2);
+      const ex = c.side === 'r' ? left : left + side;
+      const ey = Math.min(Math.max(yc[c.i], c.top + 22), c.top + c.h - 22);
+      const mx = c.side === 'r' ? ex - 12 : ex + 12;
+      svg('path', { d: ey === yc[c.i] ? `M${sx},${ey}L${ex},${ey}` : `M${sx},${yc[c.i]}L${mx},${yc[c.i]}L${mx},${ey}L${ex},${ey}` }, wires);
+      svg('circle', { cx: sx, cy: yc[c.i], r: 3, fill: css('--ink'), stroke: 'none' }, wires);
+    }
+    host.style.height = lowest + 'px';
+
+    // hover: one row per day, every area
+    const cross = svg('line', { stroke: 'rgba(255,255,255,0.7)', visibility: 'hidden', 'pointer-events': 'none' }, s);
+    const hit = svg('rect', { x: cx - half - 12, y: top, width: half * 2 + 24, height: H - top - 40, fill: 'transparent' }, s);
+    const dayAt = (yy) => { let lo = 0, hi = N - 1; while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (y0[mid] <= yy) lo = mid; else hi = mid - 1; } return lo; };
+    hit.addEventListener('pointermove', (evt) => {
+      const r = s.getBoundingClientRect();
+      const i = dayAt(evt.clientY - r.top);
+      const w = total[i] * ((half * 2) / max);
+      cross.setAttribute('x1', cx - w / 2 - 10); cross.setAttribute('x2', cx + w / 2 + 10);
+      cross.setAttribute('y1', yc[i]); cross.setAttribute('y2', yc[i]); cross.setAttribute('visibility', 'visible');
+      showTip(evt, (t) => {
+        el('div', { class: 't-head', text: fmtLong.format(dateOf(D.days[i])) }, t);
+        if (widthBy === 'land') tipRow(t, 'transparent', int(sum(D.areas.map((a) => D.areaLand[a.id][i]))), 'changes landed on main');
+        else tipRow(t, 'transparent', compact(sum(D.areas.map((a) => D.areaLines[a.id][i]))), 'lines of code and tests added');
+        for (const a of D.areas) {
+          const v = src()[a.id][i];
+          if (v >= 0.5) tipRow(t, AREA[a.id].color, widthBy === 'land' ? int(v) : compact(v), a.name);
+        }
+        if (D.dayTop[i].length) {
+          const list = el('div', { class: 't-list' }, t);
+          D.dayTop[i].forEach((p) => { const row = el('div', null, list); if (p.n) el('em', { text: '#' + p.n + ' ' }, row); row.append(p.t); });
+        }
+      });
+    });
+    hit.addEventListener('pointerleave', () => { cross.setAttribute('visibility', 'hidden'); hideTip(); });
+
+    geo = { y0, yc, dayH, H, paths };
+    applyHighlight();
+    updateHud();
+  }
+  function applyHighlight() {
+    if (!geo) return;
+    for (const id in geo.paths) geo.paths[id].style.opacity = !highlight || highlight === id ? 1 : 0.22;
+  }
+  function updateHud() {
+    if (!geo) return;
+    const r = host.getBoundingClientRect();
+    const ref = innerHeight * 0.38 - r.top;
+    const inside = r.top < innerHeight * 0.5 && r.bottom > innerHeight * 0.3;
+    hud.hidden = !inside;
+    if (!inside) return;
+    let i = 0;
+    while (i < N - 1 && geo.y0[i + 1] <= ref) i++;
+    const box = hud.firstElementChild;
+    box.replaceChildren();
+    const part = (strong, rest, cls) => { const sp = el('span', cls ? { class: cls } : null, box); el('b', { text: strong }, sp); if (rest) sp.append(' ' + rest); };
+    part(fmtDay.format(dateOf(D.days[i])), '');
+    part(int(cumMerged[i]), 'merged');
+    part(compact(written[i]), 'lines', 'opt');
+    part(int(cumPeople[i]), 'contributors');
+  }
+  let ticking = false;
+  addEventListener('scroll', () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false; updateHud(); }); }, { passive: true });
+  segmented($('width-tabs'), [{ id: 'land', label: 'Changes landed' }, { id: 'lines', label: 'Lines written' }], widthBy, (id) => { widthBy = id; draw(); });
+  legend($('river-legend'), (id) => { highlight = id; applyHighlight(); });
+  return {
+    draw,
+    scrollToDay(i) {
+      if (!geo) return;
+      const r = host.getBoundingClientRect();
+      scrollTo({ top: scrollY + r.top + geo.yc[i] - innerHeight * 0.38, behavior: 'smooth' });
+    },
+  };
+})();
+const week = D.prMerged.map((_, i) => sum(D.prMerged.slice(Math.max(0, i - 6), i + 1)));
+const peakWeekEnd = week.indexOf(Math.max(...week));
+$('river-title').textContent = `${int(week[peakWeekEnd])} merges in the busiest week.`;
+{
+  const first30 = cumMerged[Math.min(N - 1, 29)], last30 = cumMerged[N - 1] - cumMerged[Math.max(0, N - 31)];
+  $('river-lede').textContent = `That week ended on ${fmtDay.format(dateOf(D.days[peakWeekEnd]))}. The first 30 days saw ${int(first30)} merged pull requests and the latest 30 saw ${int(last30)}. Each day below is as wide as the work that landed, and busier days are drawn taller.`;
+}
+
+// ---------- people
+{
+  const all = D.contributors;
+  $('people-title').textContent = `${int(all.length)} people have landed work.`;
+  const groups = new Map();
+  for (const p of all) {
+    const key = p.first < D.start ? 'before' : p.first.slice(0, 7);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(p);
+  }
+  const biggest = [...groups.entries()].filter(([k]) => k !== 'before').sort((a, b) => b[1].length - a[1].length)[0];
+  $('people-lede').textContent = `In order of their first merge. ${fmtMonth.format(dateOf(biggest[0] + '-01'))} brought the most newcomers, ${biggest[1].length} of them. A brighter outline means more merged pull requests.`;
+  const mostMerged = Math.max(...all.map((p) => p.prs));
+  const host = $('people');
+  for (const [key, list] of groups) {
+    const g = el('div', { class: 'month-group' }, host);
+    const h = el('h3', null, g);
+    if (key === 'before') {
+      h.append('Original ');
+      el('a', { href: 'https://github.com/xrsps/xrsps-typescript', text: 'xrsps-typescript' }, h);
+      h.append(' contributors');
+    } else h.textContent = fmtMonth.format(dateOf(key + '-01'));
+    el('span', { text: String(list.length) }, h);
+    const grid = el('div', { class: 'people' }, g);
+    for (const p of list) {
+      const a = el('a', { href: GH + p.login }, grid);
+      a.style.setProperty('--w', ((Math.log1p(p.prs) / Math.log1p(mostMerged)) ** 2).toFixed(3));
+      a.appendChild(avatar(p.avatar, 40, p.login));
+      const box = el('div', null, a);
+      el('div', { class: 'n', text: p.login }, box);
+      const what = p.prs ? `${int(p.prs)} merged` : `${int(p.commits)} commit${p.commits === 1 ? '' : 's'}`;
+      el('div', { class: 'm', text: what }, box);
+    }
+  }
+}
+
+// ---------- footer
+{
+  const f = $('footer');
+  const p1 = el('p', null, f);
+  p1.append('Data from ');
+  el('a', { href: REPO, text: D.repo }, p1);
+  p1.append(` at commit ${D.ref}, ${fmtFull.format(dateOf(D.days[N - 1]))}. Days are UTC.`);
+  el('p', { text: 'Lines are counted on the main branch. Code and tests are counted separately from docs, data files and generated sources. Areas follow the top-level folders of server/plugins; tests, data and docs are counted with the code they were merged with, and a pull request that touches several areas is split between them.' }, f);
+  el('p', { text: 'Contributors are GitHub accounts with a merged pull request or a commit on main. Commits whose author has no linked GitHub account count toward the totals but are not named.' }, f);
+  el('p', { text: 'The cards beside the stream were picked from the changes merged in each period, weighing size and discussion, and edited for length.' + (D.imports.length ? ` The lines view of the stream leaves out ${D.imports.length === 1 ? 'one import' : D.imports.length + ' imports'} of existing code (${D.imports.map((x) => compact(x.lines) + ' lines on ' + fmtDay.format(dateOf(x.day))).join(', ')}).` : '') }, f);
+}
+
+function drawAll() { drawHero(); drawGrowth(); drawMergeTime(); drawPunch(); river.draw(); }
+syncControls();
+drawChips();
+drawAll();
+onResize(drawAll);
+})();
+</script>
+</body>
+</html>

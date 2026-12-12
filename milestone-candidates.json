@@ -1,0 +1,2021 @@
+[
+ {
+  "window": 1,
+  "from": "2026-08-07",
+  "to": "2026-08-20",
+  "count": 43,
+  "theme": "The server was swapped for the elvarg-web-server, and large quest, chat and combat parity work landed alongside it.",
+  "items": [
+   {
+    "headline": "2004scape quest suite ported",
+    "summary": "Lerl ported the 2004scape quest suite and added parity runtime infrastructure, a change touching 318 files.",
+    "kind": "milestone",
+    "area": "quests",
+    "date": "2026-08-11",
+    "prs": [],
+    "commits": [
+     "2f8fd4d0f3"
+    ],
+    "significance": 8,
+    "id": 1
+   },
+   {
+    "headline": "Server replaced by elvarg-web-server",
+    "summary": "tobywisener removed the xrsps server, imported elvarg-web-server as server/ with its full history, and wired up the fork's merge driver, dev scripts and docs.",
+    "kind": "milestone",
+    "area": "platform",
+    "date": "2026-08-14",
+    "prs": [],
+    "commits": [
+     "5d5e2637d8",
+     "6b858ff4e4",
+     "25ff2751ec"
+    ],
+    "significance": 9,
+    "id": 2
+   },
+   {
+    "headline": "OSRS chat-channel system",
+    "summary": "Lerl implemented an OSRS chat-channel system, changing 34 files.",
+    "kind": "milestone",
+    "area": "client",
+    "date": "2026-08-13",
+    "prs": [],
+    "commits": [
+     "0862d55776"
+    ],
+    "significance": 6,
+    "id": 3
+   },
+   {
+    "headline": "Combat pathing and NPC stat parity",
+    "summary": "tobywisener added OpenRune/LostCity combat pathing parity, followed by a combat parity change for NPC stats.",
+    "kind": "contribution",
+    "area": "combat",
+    "date": "2026-08-20",
+    "prs": [
+     1
+    ],
+    "commits": [
+     "23b92fd66b"
+    ],
+    "significance": 6,
+    "id": 4
+   }
+  ]
+ },
+ {
+  "window": 2,
+  "from": "2026-08-21",
+  "to": "2026-09-02",
+  "count": 75,
+  "theme": "Early build-out: server-defined interfaces, spellbooks and Pest Control, a WebRTC client and a new save system, mostly by two authors.",
+  "items": [
+   {
+    "headline": "Server-defined custom interfaces",
+    "summary": "Custom interfaces are now defined on the server and served over REST, and the presets interface was rebuilt on top of that system.",
+    "kind": "milestone",
+    "area": "client",
+    "date": "2026-08-21",
+    "prs": [],
+    "commits": [
+     "ad88f96eb5",
+     "0e6174c1f4",
+     "026fdde445",
+     "6c18d24041"
+    ],
+    "significance": 7,
+    "id": 5
+   },
+   {
+    "headline": "Arceuus spellbook and magic expansion",
+    "summary": "Adds the Arceuus spellbook as a fourth spellbook, fills in missing spells and effects, and adds developer spellbook commands. Lunar spells and Vengeance timer followed.",
+    "kind": "contribution",
+    "area": "combat",
+    "date": "2026-08-22",
+    "prs": [
+     3
+    ],
+    "commits": [
+     "13b8ec0478",
+     "34f0a3be38",
+     "77809f7980"
+    ],
+    "significance": 6,
+    "id": 6
+   },
+   {
+    "headline": "Pest Control minigame restored",
+    "summary": "Pest Control was restored as a playable minigame with a complete match lifecycle, then improved with better match behaviour and rewards.",
+    "kind": "contribution",
+    "area": "minigames",
+    "date": "2026-08-24",
+    "prs": [],
+    "commits": [
+     "718f646969",
+     "546687c2c2",
+     "8d59d1da68"
+    ],
+    "significance": 6,
+    "id": 7
+   },
+   {
+    "headline": "NPC drops driven by an OSRS Wiki dump",
+    "summary": "Replaces the core drop generator with a plugin driven by a fresh OSRS Wiki dump, removing the old hardcoded drop tables and data file.",
+    "kind": "milestone",
+    "area": "world",
+    "date": "2026-09-02",
+    "prs": [
+     6
+    ],
+    "commits": [],
+    "significance": 7,
+    "id": 8
+   }
+  ]
+ },
+ {
+  "window": 3,
+  "from": "2026-09-04",
+  "to": "2026-09-17",
+  "count": 105,
+  "theme": "Contributors opened up the project with browser-hosted worlds, Grand Exchange trading, a first-person camera and a wave of equipment and shop content.",
+  "items": [
+   {
+    "headline": "Browser-hosted worlds and faster cache streaming",
+    "summary": "A proof of concept for a browser world host landed, with support for browser-hosted worlds without native WebRTC dependencies and faster sparse cache map streaming.",
+    "kind": "milestone",
+    "area": "platform",
+    "date": "2026-09-08",
+    "prs": [
+     8
+    ],
+    "commits": [
+     "c1bdaed730",
+     "6a0f892ee4",
+     "5a0eeaf588",
+     "6420073e69"
+    ],
+    "significance": 7,
+    "id": 9
+   },
+   {
+    "headline": "Grand Exchange trading and collection",
+    "summary": "Grand Exchange trading and collection arrived with named interaction hooks, then offers were persisted and completion resumed after login.",
+    "kind": "milestone",
+    "area": "world",
+    "date": "2026-09-10",
+    "prs": [],
+    "commits": [
+     "0409f2fcc6",
+     "5d4e33db64",
+     "c4fbeaa235"
+    ],
+    "significance": 7,
+    "id": 10
+   },
+   {
+    "headline": "First-person camera mode",
+    "summary": "A first-person camera mode was added, moved into a client plugin, then refined with controls, context menu fixes, a Backquote toggle and configurable arm rendering.",
+    "kind": "contribution",
+    "area": "client",
+    "date": "2026-09-08",
+    "prs": [],
+    "commits": [
+     "a8486b79dd",
+     "ad4f17b5b5",
+     "90c5e9d4d0",
+     "568a4c43fa",
+     "34c3eb8988"
+    ],
+    "significance": 5,
+    "id": 11
+   },
+   {
+    "headline": "Looting Bag and Edgeville Wilderness interactions",
+    "summary": "Looting Bag landed with persistent contents and deposits, alongside Edgeville and Wilderness object interactions such as ladders, trapdoors and lever routes.",
+    "kind": "contribution",
+    "area": "world",
+    "date": "2026-09-15",
+    "prs": [
+     25,
+     28,
+     29
+    ],
+    "commits": [
+     "71b229e53b"
+    ],
+    "significance": 5,
+    "id": 12
+   },
+   {
+    "headline": "Barrows equipment mechanics",
+    "summary": "Barrows equipment mechanics were implemented, and their combat effects were then moved into plugin hooks.",
+    "kind": "contribution",
+    "area": "combat",
+    "date": "2026-09-08",
+    "prs": [],
+    "commits": [
+     "11afa4e1d1",
+     "60c2463339"
+    ],
+    "significance": 4,
+    "id": 13
+   },
+   {
+    "headline": "Chatbox search for ::items and ::npcs",
+    "summary": "::items now opens the chatbox search the Grand Exchange uses and ::npcs spawns NPCs by name, replacing the custom item spawner interface.",
+    "kind": "contribution",
+    "area": "client",
+    "date": "2026-09-16",
+    "prs": [
+     42
+    ],
+    "commits": [],
+    "significance": 4,
+    "id": 14
+   }
+  ]
+ },
+ {
+  "window": 4,
+  "from": "2026-09-18",
+  "to": "2026-10-01",
+  "count": 91,
+  "theme": "Mass content porting: all quests, Sailing, Agility and Construction, plus the new 317 gameframe, boss and minigame plugins, as the project's output accelerated sharply.",
+  "items": [
+   {
+    "headline": "Quest framework with all free and members quests",
+    "summary": "A data-driven dialogue runtime with Cook's Assistant, then the 18 free-to-play quests, then 34 members quests, with quest plugins restructured to one file per quest.",
+    "kind": "milestone",
+    "area": "quests",
+    "date": "2026-09-29",
+    "prs": [
+     129,
+     107,
+     99
+    ],
+    "significance": 8,
+    "id": 15
+   },
+   {
+    "headline": "Sailing skill with boats at sea",
+    "summary": "Sailing arrives as an engine for boats at sea with a saved raft, then cargo, boat selection, skiff and sloop, shipyard, facilities and salvaging, with other players seeing your boat.",
+    "kind": "contribution",
+    "area": "skills",
+    "date": "2026-09-30",
+    "prs": [
+     133,
+     162
+    ],
+    "significance": 7,
+    "id": 16
+   },
+   {
+    "headline": "Castle Wars, Inferno and TzHaar minigames",
+    "summary": "Full Castle Wars, all 69 Inferno waves ending in TzKal-Zuk, and the Fight Caves and Fight Pits minigames landed together on October 1.",
+    "kind": "milestone",
+    "area": "minigames",
+    "date": "2026-10-01",
+    "prs": [
+     180,
+     185,
+     169
+    ],
+    "significance": 7,
+    "id": 17
+   },
+   {
+    "headline": "Construction with houses and servants",
+    "summary": "Construction base landed with house instances, followed by house servants and household services and fixes for house cameras, interactions and minimaps.",
+    "kind": "contribution",
+    "area": "skills",
+    "date": "2026-09-29",
+    "prs": [
+     112
+    ],
+    "commits": [
+     "1d0ebb3b03",
+     "08713afcef",
+     "92558ebe38"
+    ],
+    "significance": 6,
+    "id": 18
+   }
+  ]
+ },
+ {
+  "window": 5,
+  "from": "2026-10-02",
+  "to": "2026-10-15",
+  "count": 304,
+  "theme": "Quests and boss content grew in bulk, with raids, a RuneLite-style plugin API, a WebGPU renderer and an agent MCP server added alongside.",
+  "items": [
+   {
+    "headline": "Quest implementation in batches from issue 196",
+    "summary": "Quests from issue #196 landed in batches of 21, 40, 20, 20 and 20, then a sixth batch, plus a fix making every audited quest passable.",
+    "kind": "milestone",
+    "area": "quests",
+    "date": "2026-10-09",
+    "prs": [
+     447,
+     198,
+     462,
+     467,
+     474,
+     516,
+     417,
+     558
+    ],
+    "significance": 8,
+    "id": 19
+   },
+   {
+    "headline": "Raids and large minigames ported",
+    "summary": "Chambers of Xeric, Theatre of Blood, Tombs of Amascut, the Gauntlet and the Fortis Colosseum were ported, built from the Wiki, the cache and rsprox captures.",
+    "kind": "contribution",
+    "area": "minigames",
+    "date": "2026-10-12",
+    "prs": [
+     560,
+     532,
+     199,
+     215,
+     234,
+     242
+    ],
+    "significance": 8,
+    "id": 20
+   },
+   {
+    "headline": "Major boss fights added",
+    "summary": "Nightmare, Yama, God Wars Dungeon, Araxxor, Vorkath, Doom of Mokhaiotl, Zulrah and the Corporeal Beast were added, many matched against rsprox captures and the Wiki.",
+    "kind": "contribution",
+    "area": "combat",
+    "date": "2026-10-13",
+    "prs": [
+     562,
+     545,
+     523,
+     517,
+     498,
+     246,
+     231,
+     230
+    ],
+    "significance": 7,
+    "id": 21
+   },
+   {
+    "headline": "RuneLite-shaped plugin API for the client",
+    "summary": "A RuneLite-shaped plugin runtime replaced the old plugin setup, existing plugins were migrated, and a sidebar, 3D Weather and Status Bars followed.",
+    "kind": "milestone",
+    "area": "client",
+    "date": "2026-10-06",
+    "prs": [
+     355,
+     399,
+     377,
+     385,
+     339,
+     569,
+     571
+    ],
+    "significance": 7,
+    "id": 22
+   },
+   {
+    "headline": "Agent MCP server for driving players",
+    "summary": "An MCP server plugin lets an agent observe and control a player through the normal client dispatch, later extended with perf tools, vision and language-model bots.",
+    "kind": "milestone",
+    "area": "platform",
+    "date": "2026-10-02",
+    "prs": [
+     208,
+     218,
+     255,
+     262,
+     549,
+     550
+    ],
+    "significance": 7,
+    "id": 23
+   },
+   {
+    "headline": "WebGPU renderer and HD quality work",
+    "summary": "An opt-in WebGPU renderer arrived, gained boat rendering and 117 HD quality and performance work, and was made the default client renderer.",
+    "kind": "milestone",
+    "area": "client",
+    "date": "2026-10-07",
+    "prs": [
+     411,
+     454,
+     513,
+     357,
+     543
+    ],
+    "significance": 7,
+    "id": 24
+   }
+  ]
+ },
+ {
+  "window": 6,
+  "from": "2026-10-16",
+  "to": "2026-10-25",
+  "count": 564,
+  "theme": "Quest rework, many new bosses and minigames, RuneLite plugin ports and transport networks, with quest and farming fix batches.",
+  "items": [
+   {
+    "headline": "Quests aligned with recordings and Quest Helper",
+    "summary": "Dozens of F2P and members quests were reworked against RSProx recordings, then about 100 more aligned one by one with Quest Helper, plus recovery fixes.",
+    "kind": "contribution",
+    "area": "quests",
+    "date": "2026-10-21",
+    "prs": [
+     715,
+     601,
+     606,
+     680,
+     1192,
+     1158,
+     1098,
+     1097
+    ],
+    "significance": 7,
+    "id": 25
+   },
+   {
+    "headline": "Fractured Archive, the first Raids 4 content",
+    "summary": "The cache moved to the Raids 4 build, then the Fractured Archive got its lobby, parties and Archive Guardian, and every room seen in captured runs.",
+    "kind": "milestone",
+    "area": "minigames",
+    "date": "2026-10-23",
+    "prs": [
+     805,
+     727,
+     723
+    ],
+    "significance": 7,
+    "id": 26
+   },
+   {
+    "headline": "Map editing over MCP",
+    "summary": "Agents can place and remove objects and NPCs and repaint terrain through the MCP server, with templates, styles, generators and furnished houses added on top.",
+    "kind": "milestone",
+    "area": "platform",
+    "date": "2026-10-23",
+    "prs": [
+     841,
+     863
+    ],
+    "significance": 7,
+    "id": 27
+   },
+   {
+    "headline": "A run of capture-built bosses",
+    "summary": "Nex, Moons of Peril, Royal Titans, Hueycoatl, Phantom Muspah, the Wilderness bosses, Abyssal Sire and Scurrius were added, built from live captures and the Wiki.",
+    "kind": "contribution",
+    "area": "combat",
+    "date": "2026-10-20",
+    "prs": [
+     713,
+     682,
+     668,
+     678,
+     619,
+     641,
+     667,
+     617
+    ],
+    "significance": 8,
+    "id": 28
+   },
+   {
+    "headline": "RuneLite plugin ports for the web client",
+    "summary": "Shortest Path, Bank Tags, XP Tracker, Ground Markers, Ground Items, NPC Indicators and XP Globes were ported from RuneLite, with Quest Helper driven by its real engine.",
+    "kind": "contribution",
+    "area": "client",
+    "date": "2026-10-25",
+    "prs": [
+     1057,
+     1058,
+     872,
+     901,
+     922,
+     874,
+     881,
+     1025
+    ],
+    "significance": 7,
+    "id": 29
+   },
+   {
+    "headline": "Construction and skill training overhauls",
+    "summary": "Construction was rebuilt as a plugin on rev 241 data with Mahogany Homes, and Crafting, Fletching, Smithing, Herblore and Hunter were reworked from Wiki data and captures.",
+    "kind": "contribution",
+    "area": "skills",
+    "date": "2026-10-19",
+    "prs": [
+     693,
+     708,
+     705,
+     711,
+     704,
+     706
+    ],
+    "significance": 7,
+    "id": 30
+   },
+   {
+    "headline": "Treasure Trails across every clue tier",
+    "summary": "Persistent Treasure Trails now cover beginner, easy, medium, hard, elite and master clues, with caskets, puzzle boxes, wizards, hot/cold steps and shared clue limits.",
+    "kind": "contribution",
+    "area": "minigames",
+    "date": "2026-10-23",
+    "prs": [
+     824,
+     876,
+     890,
+     899,
+     1022,
+     1029,
+     1044,
+     855
+    ],
+    "significance": 6,
+    "id": 31
+   },
+   {
+    "headline": "Transport networks across Gielinor",
+    "summary": "Eagles, balloons, minecarts, quetzals, charter ships and NPC ferries were added from captures, covering Lovakengj, Keldagrim and Varlamore routes.",
+    "kind": "contribution",
+    "area": "world",
+    "date": "2026-10-24",
+    "prs": [
+     999,
+     1008,
+     1006,
+     1000,
+     1016,
+     1035,
+     1030,
+     1055
+    ],
+    "significance": 6,
+    "id": 32
+   }
+  ]
+ },
+ {
+  "window": 7,
+  "from": "2026-10-26",
+  "to": "2026-11-01",
+  "count": 438,
+  "theme": "Leagues mode, Sailing and capture-based skilling audits landed in bulk, while the official OSRS client gateway and a quest and minigame push by new contributors arrived.",
+  "items": [
+   {
+    "headline": "Official OSRS client through a protocol gateway",
+    "summary": "A separate Kotlin gateway lets the official revision 241 client, launched through RSProx, play on tsps, with a RuneLite demo and follow-up gateway fixes.",
+    "kind": "milestone",
+    "area": "platform",
+    "date": "2026-10-31",
+    "prs": [
+     1602,
+     1586,
+     1667,
+     1719,
+     1813,
+     1658
+    ],
+    "significance": 9,
+    "id": 33
+   },
+   {
+    "headline": "Leagues mode: relics, tasks, areas and masteries",
+    "summary": "A stacked series adds a separate league character, League Points, relic tiers and effects, area unlocks, tasks, combat masteries and the side panel interfaces.",
+    "kind": "contribution",
+    "area": "modes",
+    "date": "2026-10-27",
+    "prs": [
+     1323,
+     1324,
+     1325,
+     1352,
+     1354,
+     1358,
+     1361,
+     1348
+    ],
+    "significance": 8,
+    "id": 34
+   },
+   {
+    "headline": "Sailing crewmates, boat combat and sea charting",
+    "summary": "Sailing gains recruitable crewmates, boat combat with cannons and sea creatures, all 358 sea charting tasks and the Barracuda Trials, built from captures and the Wiki.",
+    "kind": "contribution",
+    "area": "skills",
+    "date": "2026-10-29",
+    "prs": [
+     1529,
+     1472,
+     1430,
+     1468,
+     1559,
+     1557
+    ],
+    "significance": 8,
+    "id": 35
+   },
+   {
+    "headline": "Skilling behaviour matched to rsprox captures",
+    "summary": "A run of audits brings woodcutting, fishing, mining, farming, cooking, smithing, hunter and other skills in line with live timing and messages recorded in rsprox captures.",
+    "kind": "contribution",
+    "area": "skills",
+    "date": "2026-10-28",
+    "prs": [
+     1477,
+     1474,
+     1481,
+     1486,
+     1476,
+     1482,
+     1484,
+     1480
+    ],
+    "significance": 6,
+    "id": 36
+   },
+   {
+    "headline": "Quest gating audit and new miniquests",
+    "summary": "All 185 quest plugins are checked against the cache requirements, and miniquests such as Enter the Abyss, Daddy's Home, In Search of Knowledge and Vale Totems are added.",
+    "kind": "contribution",
+    "area": "quests",
+    "date": "2026-10-31",
+    "prs": [
+     1633,
+     1652,
+     1683,
+     1654,
+     1655,
+     1657,
+     1653,
+     1640
+    ],
+    "significance": 6,
+    "id": 37
+   },
+   {
+    "headline": "Barbarian Assault, Rogues' Den and Mage Training Arena",
+    "summary": "Full Barbarian Assault with roles and waves, the Rogues' Den maze and wall safes, and the Telekinetic Theatre room of the Mage Training Arena are added.",
+    "kind": "contribution",
+    "area": "minigames",
+    "date": "2026-11-01",
+    "prs": [
+     1737,
+     1739,
+     1742,
+     1733
+    ],
+    "significance": 6,
+    "id": 38
+   },
+   {
+    "headline": "Random events audited against captures and the Wiki",
+    "summary": "All 24 random events were compared with packet captures, Wiki pages and the cache, with about 220 fixes to text, flow, animations and interfaces.",
+    "kind": "contribution",
+    "area": "world",
+    "date": "2026-11-01",
+    "prs": [
+     1809,
+     1729,
+     1728,
+     1730
+    ],
+    "significance": 5,
+    "id": 39
+   },
+   {
+    "headline": "Report a Bug opens a prefilled GitHub issue",
+    "summary": "A client panel, also reachable with ::bug, copies a game screenshot on demand and opens a prefilled GitHub issue, with no token stored and nothing attached automatically.",
+    "kind": "milestone",
+    "area": "client",
+    "date": "2026-10-26",
+    "prs": [
+     1334,
+     1360
+    ],
+    "significance": 5,
+    "id": 40
+   }
+  ]
+ },
+ {
+  "window": 8,
+  "from": "2026-11-02",
+  "to": "2026-11-05",
+  "count": 543,
+  "theme": "A burst of content and polish: Clans, Leagues VI, raid and diary completion, RuneLite-style plugins, seasonal events and capture audits.",
+  "items": [
+   {
+    "headline": "Clans system",
+    "summary": "Adds the OSRS Clan system: forming a clan, its channel, ranks and permissions, guests, recruitment, broadcasts, and the Clan Hall and its contents.",
+    "kind": "milestone",
+    "area": "client",
+    "date": "2026-11-02",
+    "prs": [
+     1820
+    ],
+    "significance": 8,
+    "id": 41
+   },
+   {
+    "headline": "Leagues VI Demonic Pacts",
+    "summary": "Leagues VI is playable from the tutorial through tasks, relics and pacts, running only on worlds configured as a league, with follow-up bug and relic fixes.",
+    "kind": "milestone",
+    "area": "modes",
+    "date": "2026-11-02",
+    "prs": [
+     1898,
+     2333,
+     2509,
+     2513
+    ],
+    "significance": 8,
+    "id": 42
+   },
+   {
+    "headline": "Raid polish against captures and the Wiki",
+    "summary": "Theatre of Blood gains Entry and Hard Mode, and Chambers of Xeric and Tombs of Amascut are polished and played end to end against recordings and the Wiki.",
+    "kind": "contribution",
+    "area": "minigames",
+    "date": "2026-11-02",
+    "prs": [
+     1908,
+     1893,
+     1832,
+     2077,
+     2085
+    ],
+    "significance": 7,
+    "id": 43
+   },
+   {
+    "headline": "RuneLite-style client plugin ports",
+    "summary": "Ports of RuneLite plugins arrive, including Idle Notifier, Mouse Tooltips, Bank value, Loot Tracker, Item Stats and prices, overlay fonts and a phone Portrait Mode.",
+    "kind": "contribution",
+    "area": "client",
+    "date": "2026-11-02",
+    "prs": [
+     1941,
+     2071,
+     1919,
+     2357,
+     1935,
+     1720,
+     2044,
+     2059
+    ],
+    "significance": 7,
+    "id": 44
+   },
+   {
+    "headline": "Achievement diary gameplay credit",
+    "summary": "A long run of pull requests wires real gameplay credit into the Ardougne, Kandarin, Kourend, Morytania and other diaries, including Ardougne Hard and Elite tasks.",
+    "kind": "contribution",
+    "area": "minigames",
+    "date": "2026-11-05",
+    "prs": [
+     2534,
+     2238,
+     2544,
+     2556,
+     2501,
+     2478,
+     2517,
+     2527
+    ],
+    "significance": 7,
+    "id": 45
+   },
+   {
+    "headline": "Holiday and anniversary events",
+    "summary": "Adds the 2025 Christmas, 2026 Easter and 25th Anniversary events, with supporting archived-definition handling, holiday cosmetics and pets.",
+    "kind": "contribution",
+    "area": "world",
+    "date": "2026-11-05",
+    "prs": [
+     2626,
+     2636,
+     2646,
+     2645,
+     2624,
+     2629,
+     2679,
+     2634
+    ],
+    "significance": 6,
+    "id": 46
+   },
+   {
+    "headline": "Stop items lost to full inventories",
+    "summary": "A series of fixes stops quests, rewards, chests, banks and charged items from losing what a stack or inventory cannot hold, and keeps preset items from turning plain.",
+    "kind": "contribution",
+    "area": "world",
+    "date": "2026-11-05",
+    "prs": [
+     2522,
+     2390,
+     2397,
+     2538,
+     2596,
+     2570,
+     2611,
+     2540
+    ],
+    "significance": 5,
+    "id": 47
+   },
+   {
+    "headline": "Capture and Wiki audits of existing content",
+    "summary": "Bosses, agility courses, weapons and early quests are audited against rsprox recordings and the Wiki, with discrepancies fixed and findings documented.",
+    "kind": "contribution",
+    "area": "quests",
+    "date": "2026-11-03",
+    "prs": [
+     1960,
+     1896,
+     1977,
+     1923,
+     1937,
+     2073,
+     1938,
+     2047
+    ],
+    "significance": 6,
+    "id": 48
+   }
+  ]
+ },
+ {
+  "window": 9,
+  "from": "2026-11-06",
+  "to": "2026-11-07",
+  "count": 666,
+  "theme": "Plugin ports and new minigames landed alongside a flood of small fixes for items lost at full stacks and preset copies.",
+  "items": [
+   {
+    "headline": "Per-server character slots with a picker after login",
+    "summary": "One login can now hold several characters, with a character picker shown after login, provided by a Characters plugin that is disabled by default.",
+    "kind": "milestone",
+    "area": "client",
+    "date": "2026-11-07",
+    "prs": [
+     2731
+    ],
+    "significance": 7,
+    "id": 49
+   },
+   {
+    "headline": "Custom content authoring over the cache",
+    "summary": "Server hosts can author custom NPCs, locs, items and their graphics as overlays and uploaded graphics alongside the read-only cache.",
+    "kind": "milestone",
+    "area": "platform",
+    "date": "2026-11-06",
+    "prs": [
+     1669,
+     2729,
+     2858
+    ],
+    "significance": 7,
+    "id": 50
+   },
+   {
+    "headline": "RuneLite Clue Scroll and Puzzle Solver ports",
+    "summary": "The RuneLite Clue Scroll and Puzzle Solver plugins were ported to the client, with shared RuneLite events and overlay pieces first, plus a Portuguese and Spanish translate plugin.",
+    "kind": "contribution",
+    "area": "client",
+    "date": "2026-11-06",
+    "prs": [
+     2655,
+     2644,
+     2914,
+     2667
+    ],
+    "significance": 6,
+    "id": 51
+   },
+   {
+    "headline": "Burthorpe Games Room board games",
+    "summary": "Draughts, RuneLink, RuneSquares and Runeversi are now playable for two players with native interfaces, separate saved ranks and spectating.",
+    "kind": "contribution",
+    "area": "minigames",
+    "date": "2026-11-06",
+    "prs": [
+     2950,
+     2989,
+     2991,
+     2985,
+     2958
+    ],
+    "significance": 6,
+    "id": 52
+   },
+   {
+    "headline": "PvP Arena unranked duels",
+    "summary": "Players can challenge each other in the Emir's Arena, agree a build and load-outs, and fight on a copy of the battle arena, following live recordings.",
+    "kind": "contribution",
+    "area": "minigames",
+    "date": "2026-11-07",
+    "prs": [
+     3175
+    ],
+    "significance": 6,
+    "id": 53
+   },
+   {
+    "headline": "Halloween 2025 event and seasonal rares",
+    "summary": "The Halloween 2025 Spook-a-thon Decoration Contest landed with a shared once-per-account reward helper, and worlds can now hand out seasonal rares during event windows.",
+    "kind": "contribution",
+    "area": "world",
+    "date": "2026-11-06",
+    "prs": [
+     2635,
+     2628,
+     2738
+    ],
+    "significance": 6,
+    "id": 54
+   },
+   {
+    "headline": "Items no longer lost at full stacks",
+    "summary": "A long run of fixes made payments, refunds, charges and stored contents survive when the inventory, bank or stack is full, across dozens of items and NPCs.",
+    "kind": "contribution",
+    "area": "world",
+    "date": "2026-11-06",
+    "prs": [
+     2845,
+     2907,
+     2753,
+     2769,
+     2784,
+     2801,
+     2792,
+     2909
+    ],
+    "significance": 5,
+    "id": 55
+   },
+   {
+    "headline": "Charged item mechanics for many equipment pieces",
+    "summary": "Charging, checking, teleporting and special effects were implemented for items such as the Pendant of Ates, Faerdhinen weapons, Iban Blast and the dragonfire ward.",
+    "kind": "contribution",
+    "area": "world",
+    "date": "2026-11-07",
+    "prs": [
+     3439,
+     3435,
+     3377,
+     3285,
+     3335,
+     3412
+    ],
+    "significance": 5,
+    "id": 56
+   }
+  ]
+ },
+ {
+  "window": 10,
+  "from": "2026-11-08",
+  "to": "2026-11-09",
+  "count": 476,
+  "theme": "A fix-heavy window of Wiki and capture accuracy passes, with world config tooling, cache revision 242, shaders, Sailing and Leagues work landing alongside.",
+  "items": [
+   {
+    "headline": "Plugin-declared world settings and config page",
+    "summary": "Plugins now declare their own options and descriptions, and a local admin page edits world settings built from those declarations.",
+    "kind": "milestone",
+    "area": "platform",
+    "date": "2026-11-09",
+    "prs": [
+     3836,
+     3835,
+     3843
+    ],
+    "significance": 7,
+    "id": 57
+   },
+   {
+    "headline": "Move to OSRS cache revision 242",
+    "summary": "Moved the server, web client and RuneLite gateway from osrs-241_2026-10-20 to osrs-242_2026-11-03, including the new multiloc data decoding.",
+    "kind": "milestone",
+    "area": "client",
+    "date": "2026-11-09",
+    "prs": [
+     3863,
+     4007
+    ],
+    "significance": 7,
+    "id": 58
+   },
+   {
+    "headline": "Shader Effects client plugin",
+    "summary": "Added an optional Shader Effects plugin for WebGPU, HD and WebGL, then six more effects and eight colour grades, with 117 HD camera compatibility.",
+    "kind": "contribution",
+    "area": "client",
+    "date": "2026-11-09",
+    "prs": [
+     3860,
+     4062,
+     4065
+    ],
+    "significance": 6,
+    "id": 59
+   },
+   {
+    "headline": "Ranked 1v1 Duels in the PvP Arena",
+    "summary": "Added ranked PvP Arena duels with Elo ratings and a weekly rotating build, plus a rewards shop that spends the Reward Points fights grant.",
+    "kind": "contribution",
+    "area": "minigames",
+    "date": "2026-11-08",
+    "prs": [
+     3492,
+     3632,
+     3609
+    ],
+    "significance": 5,
+    "id": 60
+   },
+   {
+    "headline": "Mage Arena II miniquest",
+    "summary": "Added the Mage Arena II miniquest with its symbol, followers and Kolodion imbuing the god capes, then sourced the followers from the Wiki and a live run.",
+    "kind": "contribution",
+    "area": "minigames",
+    "date": "2026-11-09",
+    "prs": [
+     3935,
+     3964,
+     3910
+    ],
+    "significance": 5,
+    "id": 61
+   },
+   {
+    "headline": "Sailing facilities work at sea",
+    "summary": "Anchors, crystal extractors, cargo holds and ale kegs now work at sea, salvage rolls were corrected, and dropped items are drawn on boat decks.",
+    "kind": "contribution",
+    "area": "skills",
+    "date": "2026-11-09",
+    "prs": [
+     3988,
+     3987,
+     3985,
+     3986,
+     4063
+    ],
+    "significance": 6,
+    "id": 62
+   },
+   {
+    "headline": "Demonic Pacts league coverage and relics",
+    "summary": "Mapped about 119 more Demonic Pacts tasks to real gameplay, fixed Regenerate above 100 percent, and added Culling Spree task choice and Shadowflame quadrant effects.",
+    "kind": "contribution",
+    "area": "modes",
+    "date": "2026-11-09",
+    "prs": [
+     4057,
+     3975,
+     3965,
+     3970
+    ],
+    "significance": 6,
+    "id": 63
+   },
+   {
+    "headline": "Crab Quest instances and cam_skybox packet",
+    "summary": "Crab Quest's dream and ceremony now play in instanced copies of the map as live does, with a new cam_skybox packet and web client sky model.",
+    "kind": "contribution",
+    "area": "quests",
+    "date": "2026-11-09",
+    "prs": [
+     4037,
+     4036
+    ],
+    "significance": 5,
+    "id": 64
+   }
+  ]
+ },
+ {
+  "window": 11,
+  "from": "2026-11-10",
+  "to": "2026-11-12",
+  "count": 620,
+  "theme": "Matching live OSRS recordings in quests and settings, plus Hardcore Worlds, a local server panel and Clan Wars.",
+  "items": [
+   {
+    "headline": "Hardcore Worlds world type",
+    "summary": "Adds Hardcore Worlds as a world type, with a Death's Office start, a death choice, an Escape crystal and a separate hardcore save profile.",
+    "kind": "milestone",
+    "area": "modes",
+    "date": "2026-11-10",
+    "prs": [
+     3948
+    ],
+    "significance": 7,
+    "id": 65
+   },
+   {
+    "headline": "Host local server control panel",
+    "summary": "A local panel runs beside the game and client, with Start, Stop and Restart, Settings and Players views, and plugin install, uninstall and ZIP upload.",
+    "kind": "milestone",
+    "area": "platform",
+    "date": "2026-11-11",
+    "prs": [
+     4307,
+     4316,
+     4319,
+     4501
+    ],
+    "significance": 7,
+    "id": 66
+   },
+   {
+    "headline": "Plugins consolidated into single switches",
+    "summary": "Sailing's 25 entry points, Leagues and the achievement diaries were each merged into one plugin, replacing their many individual switches.",
+    "kind": "milestone",
+    "area": "platform",
+    "date": "2026-11-11",
+    "prs": [
+     4390,
+     4391,
+     4367
+    ],
+    "significance": 6,
+    "id": 67
+   },
+   {
+    "headline": "All Settings rows wired to server behaviour",
+    "summary": "Many All Settings rows that were saved or ignored now drive real behaviour, including warnings, confirmations, PvP death emptying, minimenu and mouse settings.",
+    "kind": "contribution",
+    "area": "client",
+    "date": "2026-11-10",
+    "prs": [
+     4226,
+     4224,
+     4227,
+     4235,
+     4237,
+     4238,
+     4339,
+     4338
+    ],
+    "significance": 7,
+    "id": 68
+   },
+   {
+    "headline": "Quests aligned with revision 242 captures",
+    "summary": "Several whole quests were rebuilt against full live captures, including Ghosts Ahoy, Recruitment Drive, The Lost Tribe, Biohazard, Sea Slug and Plague City.",
+    "kind": "contribution",
+    "area": "quests",
+    "date": "2026-11-12",
+    "prs": [
+     4670,
+     4831,
+     4714,
+     4169,
+     4163,
+     4165,
+     4164,
+     4075
+    ],
+    "significance": 7,
+    "id": 69
+   },
+   {
+    "headline": "Negotiated Clan Wars battles and arenas",
+    "summary": "Clan Wars gained negotiated kill-target and timed battles, melee restrictions, departure terms, viewing orbs for jailed members and several new arenas.",
+    "kind": "contribution",
+    "area": "minigames",
+    "date": "2026-11-12",
+    "prs": [
+     4576,
+     4615,
+     4665,
+     4671,
+     4675,
+     4678,
+     4690,
+     4654
+    ],
+    "significance": 6,
+    "id": 70
+   },
+   {
+    "headline": "Music areas, shuffle and playlists",
+    "summary": "Music now plays by the Wiki's music areas tile by tile, with music player settings, Shuffle mode, playlists, Classic areas and a shuffle when a track ends.",
+    "kind": "contribution",
+    "area": "platform",
+    "date": "2026-11-10",
+    "prs": [
+     4159,
+     4206,
+     4107,
+     4490
+    ],
+    "significance": 6,
+    "id": 71
+   },
+   {
+    "headline": "Poison and venom match recordings",
+    "summary": "Poison and venom were reworked to recorded behaviour, with severity passed from every poison source, venom converting to poison, and the recorded lines and resistance warnings.",
+    "kind": "contribution",
+    "area": "combat",
+    "date": "2026-11-11",
+    "prs": [
+     4344,
+     4342,
+     4335,
+     4336,
+     4340,
+     4347
+    ],
+    "significance": 4,
+    "id": 72
+   }
+  ]
+ },
+ {
+  "window": 12,
+  "from": "2026-11-13",
+  "to": "2026-11-14",
+  "count": 612,
+  "theme": "Bulk quest and content alignment with revision 242 captures, plus player groups, world settings, and new boss and arena work.",
+  "items": [
+   {
+    "headline": "Player groups and the Grouping tab",
+    "summary": "Adds player groups with a leader and up to four members run from a ::group panel, and makes the Grouping tab's Join and Leave work with group chat channels.",
+    "kind": "milestone",
+    "area": "client",
+    "date": "2026-11-13",
+    "prs": [
+     4753,
+     4817,
+     4829
+    ],
+    "significance": 7,
+    "id": 73
+   },
+   {
+    "headline": "World settings for server rules",
+    "summary": "A run of pull requests adds world settings for home teleport cooldown, boss entry fees, crop growth speed, bot activities, NPC view distance and Sepulchre Agility levels.",
+    "kind": "milestone",
+    "area": "platform",
+    "date": "2026-11-14",
+    "prs": [
+     5257,
+     5259,
+     5258,
+     5260,
+     5263,
+     5261,
+     5262
+    ],
+    "significance": 6,
+    "id": 74
+   },
+   {
+    "headline": "Quests aligned to revision 242 captures",
+    "summary": "Several quests, including The Slug Menace, Nature Spirit, Between a Rock, Bone Voyage and Wanted!, are reworked end to end against full-quest captures.",
+    "kind": "contribution",
+    "area": "quests",
+    "date": "2026-11-13",
+    "prs": [
+     5147,
+     5197,
+     5198,
+     5189,
+     4869,
+     5199
+    ],
+    "significance": 6,
+    "id": 75
+   },
+   {
+    "headline": "Leagues VI echo bosses and items",
+    "summary": "Adds echo orbs from the nine regional bosses with the fight prompt, plus effects and animations for Fang of the hound, Infernal tecpatl, Drygore blowpipe and other echo items.",
+    "kind": "contribution",
+    "area": "modes",
+    "date": "2026-11-13",
+    "prs": [
+     5179,
+     5180,
+     5181,
+     5215
+    ],
+    "significance": 6,
+    "id": 76
+   },
+   {
+    "headline": "NPC combat and Grand Exchange sounds",
+    "summary": "Adds recorded NPC hit, attack and death sounds (234 sounds across 460 NPC ids) and Grand Exchange collect sounds, found by comparing 3,141 captures with what the server sends.",
+    "kind": "milestone",
+    "area": "platform",
+    "date": "2026-11-13",
+    "prs": [
+     5091
+    ],
+    "significance": 5,
+    "id": 77
+   },
+   {
+    "headline": "Clan Wars arenas and rules",
+    "summary": "Adds the Wasteland, Turrets, Northleach Quell, Ghastly Swamp, Gridlock and Plateau arenas, a No Staff of the Dead rule, and captain controls to disable new melee attacks.",
+    "kind": "contribution",
+    "area": "minigames",
+    "date": "2026-11-13",
+    "prs": [
+     5057,
+     4879,
+     4936,
+     4989,
+     5102,
+     5151,
+     5280,
+     5498
+    ],
+    "significance": 5,
+    "id": 78
+   },
+   {
+    "headline": "Maggot King encounter",
+    "summary": "Implements the solo Maggot King fight in its lair with attack rotations, bile, larvae, fire-spell burns and egg Pop actions, plus recovery after death.",
+    "kind": "contribution",
+    "area": "combat",
+    "date": "2026-11-13",
+    "prs": [
+     5159,
+     5164,
+     5176,
+     5223
+    ],
+    "significance": 5,
+    "id": 79
+   },
+   {
+    "headline": "Royal Titans combat mechanics",
+    "summary": "Recreates Royal Titans mechanics including barrier and elemental mob tick timing and the Twinflame staff effects, with their combat achievements working.",
+    "kind": "contribution",
+    "area": "combat",
+    "date": "2026-11-14",
+    "prs": [
+     5243
+    ],
+    "significance": 5,
+    "id": 80
+   }
+  ]
+ },
+ {
+  "window": 13,
+  "from": "2026-11-15",
+  "to": "2026-11-16",
+  "count": 455,
+  "theme": "Capture-based whole-quest rewrites, Group Ironman and a bot routine editor landed, alongside many small fixes and Clan Wars options.",
+  "items": [
+   {
+    "headline": "Group Ironman mode",
+    "summary": "Adds Group Ironman with shared group storage, Hardcore and Unranked variants, group formation, The Node, a Group Ironman social tab and group chat.",
+    "kind": "milestone",
+    "area": "modes",
+    "date": "2026-11-16",
+    "prs": [
+     4845
+    ],
+    "significance": 8,
+    "id": 81
+   },
+   {
+    "headline": "Bot routine editor and live monitoring",
+    "summary": "Adds a visual bot routine editor and a live Bots tab to the world admin panel, with deploy, monitor, spectate and despawn controls and a map of bot positions.",
+    "kind": "milestone",
+    "area": "platform",
+    "date": "2026-11-16",
+    "prs": [
+     5955
+    ],
+    "significance": 7,
+    "id": 82
+   },
+   {
+    "headline": "Whole quests rebuilt from revision 242 captures",
+    "summary": "Fremennik Trials, Shilo Village, Mudfoot's Big Adventure, Fairytale I and II, The Grand Tree, Tree Gnome Village and Jungle Potion were aligned with whole-quest recordings.",
+    "kind": "contribution",
+    "area": "quests",
+    "date": "2026-11-15",
+    "prs": [
+     5466,
+     5959,
+     5964,
+     5958,
+     5966,
+     5937,
+     5967,
+     5956
+    ],
+    "significance": 7,
+    "id": 83
+   },
+   {
+    "headline": "Safe Clan Wars combat options",
+    "summary": "A run of pull requests adds standard bows, elemental spells, god spells, Ignore freezing, Classic F2P combat and exact wand support to safe Clan Wars battles.",
+    "kind": "contribution",
+    "area": "minigames",
+    "date": "2026-11-15",
+    "prs": [
+     5336,
+     5307,
+     5614,
+     5683,
+     5690,
+     5821,
+     5874,
+     5899
+    ],
+    "significance": 5,
+    "id": 84
+   },
+   {
+    "headline": "Bank deposit locks and potion storage",
+    "summary": "Bank deposit locks now work with a lock editor and Lock-slot option, and potion storage supports storing, withdrawing by dose size, vials and favourites.",
+    "kind": "contribution",
+    "area": "client",
+    "date": "2026-11-15",
+    "prs": [
+     5679,
+     5678,
+     5866
+    ],
+    "significance": 5,
+    "id": 85
+   },
+   {
+    "headline": "Temple of Ikov overhaul",
+    "summary": "Reworks the Temple of Ikov with the Guardian challenges, lever and door sequences, ice-arrow chests, owner-bound Warrior encounter and the bridge crossing.",
+    "kind": "contribution",
+    "area": "quests",
+    "date": "2026-11-16",
+    "prs": [
+     5961,
+     5670,
+     5751,
+     5700,
+     5691,
+     5686,
+     5642,
+     5801
+    ],
+    "significance": 5,
+    "id": 86
+   },
+   {
+    "headline": "Past leagues' content over the gateway",
+    "summary": "In RuneLite through the gateway, a past league's tasks, relics and area unlocks now come over JS5 instead of Demonic Pacts' lists, and past relics show their own icons.",
+    "kind": "contribution",
+    "area": "modes",
+    "date": "2026-11-15",
+    "prs": [
+     5689,
+     5562
+    ],
+    "significance": 5,
+    "id": 87
+   },
+   {
+    "headline": "Faster ticks from call-time require caching",
+    "summary": "Caches call-time require resolution and fixes measured tick hotspots, after profiling about 600 players online showed call-time requires took 4.9 s of 29.5 s of tick CPU per minute.",
+    "kind": "contribution",
+    "area": "platform",
+    "date": "2026-11-16",
+    "prs": [
+     6004
+    ],
+    "significance": 5,
+    "id": 88
+   }
+  ]
+ },
+ {
+  "window": 14,
+  "from": "2026-11-17",
+  "to": "2026-11-22",
+  "count": 408,
+  "theme": "Quest and Leagues content was rebuilt against live captures, while releases, bots and client compatibility gained new tooling.",
+  "items": [
+   {
+    "headline": "Quests rebuilt from whole-run live captures",
+    "summary": "A long run of quest pull requests replaced Wiki-transcript logic with behaviour matched to full revision 242 playthrough captures, including Darkness of Hallowvale and In Aid of the Myreque.",
+    "kind": "contribution",
+    "area": "quests",
+    "date": "2026-11-20",
+    "prs": [
+     6328,
+     6307,
+     6483,
+     6272,
+     6285,
+     6200,
+     6270,
+     6425
+    ],
+    "significance": 7,
+    "id": 89
+   },
+   {
+    "headline": "Demonic Pacts league tasks mapped to triggers",
+    "summary": "A series of pull requests gave triggers to Demonic Pacts league tasks that could never complete, grouped by region, skill and event.",
+    "kind": "contribution",
+    "area": "modes",
+    "date": "2026-11-18",
+    "prs": [
+     6124,
+     6166,
+     6170,
+     6173,
+     6176,
+     6179,
+     6186,
+     6148
+    ],
+    "significance": 6,
+    "id": 90
+   },
+   {
+    "headline": "Leagues VI Echo bosses",
+    "summary": "The nine Leagues VI Echo encounters now start from the Echo orb prompts, each in a private instance with Echo stats, normal loot and an Echo equipment roll.",
+    "kind": "milestone",
+    "area": "combat",
+    "date": "2026-11-17",
+    "prs": [
+     5872
+    ],
+    "significance": 7,
+    "id": 91
+   },
+   {
+    "headline": "Bot routines as trusted content plugins",
+    "summary": "Bot routines are now registered through the same trusted plugin conventions as game content, with Brain scheduling the actions.",
+    "kind": "milestone",
+    "area": "platform",
+    "date": "2026-11-20",
+    "prs": [
+     6280
+    ],
+    "significance": 6,
+    "id": 92
+   },
+   {
+    "headline": "Signed web client releases",
+    "summary": "Signed web client releases are now published when main changes, and later limited to rebuilds triggered by shared server and build inputs.",
+    "kind": "milestone",
+    "area": "platform",
+    "date": "2026-11-19",
+    "prs": [
+     6279,
+     6366,
+     6380
+    ],
+    "significance": 6,
+    "id": 93
+   },
+   {
+    "headline": "Web client HUD repaint and garbage fixes",
+    "summary": "The web client stopped repainting the whole HUD every frame and cut per-frame garbage, following a CPU, GPU and allocation audit.",
+    "kind": "contribution",
+    "area": "client",
+    "date": "2026-11-17",
+    "prs": [
+     6089
+    ],
+    "significance": 5,
+    "id": 94
+   },
+   {
+    "headline": "Isolated Deadman profile preparation",
+    "summary": "Adds an isolated permanent Deadman character profile with online protection, behind a setting that is off by default, while progression and player combat stay locked.",
+    "kind": "milestone",
+    "area": "modes",
+    "date": "2026-11-18",
+    "prs": [
+     5168
+    ],
+    "significance": 5,
+    "id": 95
+   },
+   {
+    "headline": "Client and world version compatibility checks",
+    "summary": "Clients now advertise and check a wire-protocol version before credentials are sent, and desktop clients are pinned to their world's compatible release.",
+    "kind": "contribution",
+    "area": "client",
+    "date": "2026-11-17",
+    "prs": [
+     6103,
+     6105,
+     6399,
+     6408
+    ],
+    "significance": 5,
+    "id": 96
+   }
+  ]
+ },
+ {
+  "window": 15,
+  "from": "2026-11-23",
+  "to": "2026-12-01",
+  "count": 397,
+  "theme": "Quests and bosses matched to live captures, plus a burst of authoring and admin tooling, Leagues VI Echo bosses and the first Grid Master mode.",
+  "items": [
+   {
+    "headline": "Creator, AdminPanel and optional plugin tools",
+    "summary": "Visual NPC and gear authoring, native Monster Examine and Bestiary windows, an in-game AdminPanel and browser player controls landed as optional plugin tabs.",
+    "kind": "milestone",
+    "area": "platform",
+    "date": "2026-11-25",
+    "prs": [
+     6751,
+     6742,
+     6743,
+     6746,
+     6750,
+     6749,
+     6748,
+     6747
+    ],
+    "significance": 8,
+    "id": 97
+   },
+   {
+    "headline": "Map editor with persistent editing and generation",
+    "summary": "The map editor gained saved edits, terrain, wall and scatter tools and agent generation helpers, then was consolidated into one layout that generates from the editor cache.",
+    "kind": "contribution",
+    "area": "client",
+    "date": "2026-11-25",
+    "prs": [
+     6752,
+     6934,
+     6741,
+     7118
+    ],
+    "significance": 6,
+    "id": 98
+   },
+   {
+    "headline": "Quests rebuilt from whole-run live captures",
+    "summary": "A long run of quest rewrites aligned to full revision 242 and 243 captures, including Shadow of the Storm, Icthlarin's Little Helper, Creature of Fenkenstrain and Forsaken Tower.",
+    "kind": "contribution",
+    "area": "quests",
+    "date": "2026-11-29",
+    "prs": [
+     6941,
+     6939,
+     6982,
+     6758,
+     6889,
+     6839,
+     6837,
+     6710
+    ],
+    "significance": 7,
+    "id": 99
+   },
+   {
+    "headline": "Boss fights matched to rsprox captures",
+    "summary": "Nightmare, Zulrah, Vardorvis, Duke Sucellus, Araxxor, Leviathan, Whisperer and Phantom Muspah were brought in line with recorded timings, specials and sounds.",
+    "kind": "contribution",
+    "area": "combat",
+    "date": "2026-11-25",
+    "prs": [
+     6770,
+     6764,
+     6768,
+     6765,
+     6771,
+     6769,
+     6763,
+     6766
+    ],
+    "significance": 6,
+    "id": 100
+   },
+   {
+    "headline": "Leagues VI Echo boss fights",
+    "summary": "Echo versions of Dagannoth Kings, Grotesque Guardians, Corrupted Gauntlet, Kalphite Queen, Hespori and Cerberus were implemented as live and the Wiki describe them.",
+    "kind": "contribution",
+    "area": "combat",
+    "date": "2026-11-30",
+    "prs": [
+     7022,
+     7021,
+     7023,
+     7024,
+     7133,
+     7132
+    ],
+    "significance": 7,
+    "id": 101
+   },
+   {
+    "headline": "Grid Master world mode",
+    "summary": "A new Grid Master game mode arrived in three parts: the mode and its character with grid data, the grid screen with tile completion and reward claims, and the mode's rates.",
+    "kind": "milestone",
+    "area": "modes",
+    "date": "2026-12-01",
+    "prs": [
+     7038,
+     7039,
+     7040
+    ],
+    "significance": 7,
+    "id": 102
+   },
+   {
+    "headline": "Custom animations as cache editor assets",
+    "summary": "Custom animations and graphics became cache editor assets with a Model Extractor, their own frame maps, and delivery of oversized animations to players in parts.",
+    "kind": "contribution",
+    "area": "platform",
+    "date": "2026-11-23",
+    "prs": [
+     6375,
+     6868,
+     6905
+    ],
+    "significance": 5,
+    "id": 103
+   },
+   {
+    "headline": "Single Performance preset for low-end devices",
+    "summary": "The client gained one Performance preset for low-end behaviour, with the desktop scene rendered at native resolution and unused MSAA and depth dropped from the canvas.",
+    "kind": "contribution",
+    "area": "client",
+    "date": "2026-11-27",
+    "prs": [
+     6826,
+     6824,
+     6825
+    ],
+    "significance": 5,
+    "id": 104
+   }
+  ]
+ },
+ {
+  "window": 16,
+  "from": "2026-12-02",
+  "to": "2026-12-09",
+  "count": 401,
+  "theme": "Quests and bosses were rebuilt against live recordings, while the web client was matched to RuneLite and Trailblazer League 2020 was added.",
+  "items": [
+   {
+    "headline": "Web client matched to the native client",
+    "summary": "A series of client fixes compared against a decompiled r241 client: scene colours, camera, actor heights, menus and clicks, sidebar layout and RuneLite plugin defaults.",
+    "kind": "contribution",
+    "area": "client",
+    "date": "2026-12-04",
+    "prs": [
+     7279,
+     7283,
+     7286,
+     7330,
+     7328,
+     7329,
+     7334
+    ],
+    "significance": 7,
+    "id": 105
+   },
+   {
+    "headline": "117 HD browser port and Distant World streaming",
+    "summary": "The browser port of 117 HD moves closer to upstream on WebGL and WebGPU, and Distant World gains adaptive streaming, scenery controls and follow-up terrain fixes.",
+    "kind": "contribution",
+    "area": "client",
+    "date": "2026-12-03",
+    "prs": [
+     7265,
+     7053,
+     7288,
+     7373
+    ],
+    "significance": 7,
+    "id": 106
+   },
+   {
+    "headline": "Trailblazer League 2020 added",
+    "summary": "Trailblazer League (2020) gets an offline task catalog, an area map, a relic catalog of six tiers and 17 relics, and effects such as Quick Shot, Fluid Strikes and Skilling Prodigy.",
+    "kind": "milestone",
+    "area": "modes",
+    "date": "2026-12-04",
+    "prs": [
+     7302,
+     7314,
+     7311,
+     7315,
+     7317,
+     7321,
+     7435,
+     7166
+    ],
+    "significance": 7,
+    "id": 107
+   },
+   {
+    "headline": "Quests rebuilt from recordings by BeefBeefs",
+    "summary": "A long run of quest pull requests matched to rsprox captures and the Wiki, including a ten-thousand-line Desert Treasure II, Lunar Diplomacy, Defender of Varrock and Haunted Mine.",
+    "kind": "contribution",
+    "area": "quests",
+    "date": "2026-12-08",
+    "prs": [
+     7496,
+     7523,
+     7521,
+     7520,
+     7519,
+     7152,
+     7554,
+     7552
+    ],
+    "significance": 7,
+    "id": 108
+   },
+   {
+    "headline": "Whole quests rebuilt from revision 243 captures",
+    "summary": "Bandit-HaxUnit rebuilt Underground Pass, Regicide, Animal Magnetism, Temple of Ikov, Shield of Arrav and Romeo and Juliet from whole-quest recordings of live runs.",
+    "kind": "contribution",
+    "area": "quests",
+    "date": "2026-12-08",
+    "prs": [
+     7490,
+     7551,
+     7384,
+     7441,
+     7440,
+     7488,
+     7264,
+     7528
+    ],
+    "significance": 6,
+    "id": 109
+   },
+   {
+    "headline": "Boss fights brought to parity with live",
+    "summary": "Fight Caves, Vorkath and Abyssal Sire were checked against live recordings, along with a fix to how NPCs killed while moving play their death animation.",
+    "kind": "contribution",
+    "area": "combat",
+    "date": "2026-12-08",
+    "prs": [
+     7517,
+     7542,
+     7543,
+     7538,
+     7525
+    ],
+    "significance": 6,
+    "id": 110
+   },
+   {
+    "headline": "Ship OSRS defaults for new worlds",
+    "summary": "New accounts start on Tutorial Island and respawn in Lumbridge, with no PvP mode and no world bots by default, matching OSRS.",
+    "kind": "milestone",
+    "area": "world",
+    "date": "2026-12-08",
+    "prs": [
+     7362
+    ],
+    "significance": 6,
+    "id": 111
+   },
+   {
+    "headline": "Combat scripts for Desert Treasure and Fossil Island foes",
+    "summary": "RGamberini gave Kamil, the Ice Troll King, Fossil Island wyverns, the Gelatinnoth Mother and Barrelchest their own attacks, using Wiki max hits and live timing.",
+    "kind": "contribution",
+    "area": "combat",
+    "date": "2026-12-08",
+    "prs": [
+     7516,
+     7514,
+     7515,
+     7513,
+     7512,
+     7511
+    ],
+    "significance": 5,
+    "id": 112
+   }
+  ]
+ },
+ {
+  "window": 17,
+  "from": "2026-12-10",
+  "to": "2026-12-12",
+  "count": 126,
+  "theme": "Capture-driven parity passes on quests and bosses, plus a large push to match RuneLite's Quest Helper and a mobile client overhaul.",
+  "items": [
+   {
+    "headline": "Quest Helper brought to RuneLite parity",
+    "summary": "A run of Quest Helper pull requests restyled the panel, quest list, dropdowns, arrows, bank, map and widget highlights to match RuneLite's plugin.",
+    "kind": "contribution",
+    "area": "client",
+    "date": "2026-12-12",
+    "prs": [
+     7774,
+     7773,
+     7780,
+     7764,
+     7765,
+     7763,
+     7762,
+     7770
+    ],
+    "significance": 6,
+    "id": 113
+   },
+   {
+    "headline": "Mobile UI and phone performance overhaul",
+    "summary": "Phone play got a fullscreen world map, touch menus and tooltips, a phone login screen, and fixes for HUD and scene freezes while walking.",
+    "kind": "contribution",
+    "area": "client",
+    "date": "2026-12-11",
+    "prs": [
+     7754,
+     7673,
+     7758,
+     7737,
+     7714
+    ],
+    "significance": 6,
+    "id": 114
+   },
+   {
+    "headline": "Final Dawn boss fights scripted from recordings",
+    "summary": "All four Final Dawn boss fights were scripted from live recordings, each in its own file, replacing ordinary spawned bosses.",
+    "kind": "contribution",
+    "area": "quests",
+    "date": "2026-12-10",
+    "prs": [
+     7586
+    ],
+    "significance": 6,
+    "id": 115
+   },
+   {
+    "headline": "Quest rebuilds against live captures",
+    "summary": "One Small Favour, Defender of Varrock, Contact!, Children of the Sun, Current Affairs and Desert Treasure II were reworked to follow RSProx recordings, scenes and stages.",
+    "kind": "contribution",
+    "area": "quests",
+    "date": "2026-12-10",
+    "prs": [
+     7636,
+     7624,
+     7618,
+     7616,
+     7590,
+     7681
+    ],
+    "significance": 7,
+    "id": 116
+   },
+   {
+    "headline": "Boss fight parity with live recordings",
+    "summary": "Yama, thralls, adamant and rune dragons, Vardorvis, Phantom Muspah, Amoxliatl and the Whisperer were checked against live recordings and corrected.",
+    "kind": "contribution",
+    "area": "combat",
+    "date": "2026-12-10",
+    "prs": [
+     7638,
+     7656,
+     7637,
+     7677,
+     7679,
+     7678,
+     7640,
+     7686
+    ],
+    "significance": 6,
+    "id": 117
+   },
+   {
+    "headline": "Shared bleed status and cures",
+    "summary": "Bleed became one shared status effect, cured by the haemostatic dressing, ornate pool, Elidinis Statuette and Flask of fervour.",
+    "kind": "milestone",
+    "area": "combat",
+    "date": "2026-12-11",
+    "prs": [
+     7671
+    ],
+    "significance": 4,
+    "id": 118
+   }
+  ]
+ }
+]
