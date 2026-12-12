@@ -125,6 +125,17 @@ th { color: var(--ink-3); font-weight: 500; position: sticky; top: 0; background
 .ms .by a { text-decoration: none; color: var(--ink-2); }
 .ms .by a:hover { color: var(--ink); }
 .ms .who { display: inline-flex; align-items: center; gap: 6px; color: var(--ink) !important; }
+/* phones: cards fold down to date and headline so the stream keeps its width; a tap opens one over the stream */
+.ms.compact { padding: 10px 12px; border-radius: 12px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ms.compact .when { font-size: 12px; gap: 6px; }
+.ms.compact .when::after { content: ""; flex: none; margin-left: auto; width: 6px; height: 6px; border-right: 1.5px solid var(--ink-3); border-bottom: 1.5px solid var(--ink-3); transform: translateY(-2px) rotate(45deg); transition: transform 150ms ease-out; }
+.ms.compact h4 { font-size: 14px; line-height: 1.28; margin-top: 4px; text-wrap: wrap; }
+.ms.compact.major h4 { font-size: 16px; }
+.ms.compact:not(.open) p, .ms.compact:not(.open) .by { display: none; }
+.ms.compact.open { z-index: 12; background: var(--raised); border-color: var(--axis); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7); padding: 12px; }
+.ms.compact.open .when::after { transform: translateY(2px) rotate(-135deg); }
+.ms.compact.open h4 { font-size: 18px; }
+.river .axis-month.over { paint-order: stroke; stroke: var(--page); stroke-width: 4px; stroke-linejoin: round; }
 .avatar { position: relative; border-radius: 50%; background: #2c2c30; flex: none; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; color: var(--ink-2); font-weight: 600; line-height: 1; text-transform: uppercase; }
 .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .lane { position: absolute; }
@@ -723,13 +734,13 @@ const river = (() => {
   const src = () => (widthBy === 'land' ? D.areaLand : D.areaLines);
   const dayPeople = (() => { const m = {}; D.contributors.forEach((p) => { if (p.first >= D.start) (m[p.first] ||= []).push(p); }); return m; })();
 
-  function buildCards(side) {
+  function buildCards(side, compact, W) {
     return MS.map((m) => {
       const area = AREA[m.area] || AREA.platform;
-      const card = el('article', { class: 'ms' + (m.kind === 'milestone' ? ' major' : ''), style: `width:${side}px;visibility:hidden` }, host);
+      const card = el('article', { class: 'ms' + (m.kind === 'milestone' ? ' major' : '') + (compact ? ' compact' : ''), style: `width:${side}px;visibility:hidden` }, host);
       const when = el('div', { class: 'when' }, card);
       el('i', { style: `background:${area.color}` }, when);
-      when.append(`${fmtDay.format(dateOf(m.date))} · ${area.name}`);
+      when.append(`${fmtDay.format(dateOf(m.date))} · ${compact ? area.name.split(/,| and /)[0] : area.name}`);
       el('h4', { text: m.headline }, card);
       el('p', { text: m.summary }, card);
       const by = el('div', { class: 'by' }, card);
@@ -743,6 +754,22 @@ const river = (() => {
       (m.prs || []).slice(0, 4).forEach((num) => el('a', { href: `${REPO}/pull/${num}`, text: '#' + num }, refs));
       if ((m.prs || []).length > 4) el('span', { text: `and ${m.prs.length - 4} more`, style: 'color:var(--ink-3)' }, refs);
       (m.commits || []).slice(0, 2).forEach((sha) => el('a', { href: `${REPO}/commit/${sha}`, text: sha.slice(0, 7) }, refs));
+      if (compact) {
+        card.tabIndex = 0;
+        card.setAttribute('aria-expanded', 'false');
+        const toggle = () => {
+          const open = !card.classList.contains('open');
+          host.querySelectorAll('.ms.open').forEach((o) => {
+            o.classList.remove('open'); o.setAttribute('aria-expanded', 'false');
+            o.style.left = o.dataset.left; o.style.width = side + 'px';
+          });
+          if (!open) return;
+          card.classList.add('open'); card.setAttribute('aria-expanded', 'true');
+          card.style.left = '0px'; card.style.width = W + 'px';
+        };
+        card.addEventListener('click', (evt) => { if (!evt.target.closest('a')) toggle(); });
+        card.addEventListener('keydown', (evt) => { if (evt.key === 'Enter' && evt.target === card) toggle(); });
+      }
       return { m, i: dayIdx(m.date), card, h: card.offsetHeight };
     });
   }
@@ -751,11 +778,12 @@ const river = (() => {
     const W = host.clientWidth;
     const wide = W >= 900;
     const laneL = wide ? 72 : 0, laneR = wide ? 72 : 0;
-    const half = wide ? Math.min(250, W * 0.19) : 26;
+    const compact = W < 600;
+    const half = wide ? Math.min(250, W * 0.19) : Math.min(130, W * 0.21);
     const cx = wide ? W / 2 : half + 4;
-    const gap = wide ? 28 : 16;
+    const gap = wide ? 28 : 12;
     const side = wide ? Math.max(220, Math.min(340, W / 2 - half - 36 - laneL)) : W - (cx + half + gap);
-    const cards = buildCards(side);
+    const cards = buildCards(side, compact, W);
     const pace = smooth(areaTotals(D.areaLand), 3);
     const paceMax = Math.max(...pace);
     // the busier the day, the more room it gets: the axis stretches as the project speeds up.
@@ -840,6 +868,9 @@ const river = (() => {
       svg('rect', { x: cx - tw / 2, y: y0[mk.i] - 10, width: tw, height: 20, rx: 10, class: 'mark-bg' }, g);
       svg('text', { x: cx, y: y0[mk.i] + 4, 'text-anchor': 'middle', class: 'mark' }, g).textContent = mk.text;
     }
+    if (!wide) [0, ...monthStarts].forEach((i) => {
+      svg('text', { x: 0, y: y0[i] - 6, class: 'axis-month over' }, s).textContent = i ? fmtMonth.format(dateOf(D.days[i])) : fmtDay.format(dateOf(D.days[0]));
+    });
     const endT = svg('text', { x: cx, y: H - 16, 'text-anchor': 'middle', class: 'axis-label' }, s);
     endT.textContent = fmtFull.format(dateOf(D.days[N - 1]));
 
@@ -906,6 +937,7 @@ const river = (() => {
       const hw = wide ? halfAt(c.top, c.top + c.h) : half;
       const left = c.side === 'r' ? cx + hw + gap : cx - hw - gap - side;
       c.card.style.left = left + 'px';
+      c.card.dataset.left = left + 'px';
       c.card.style.top = c.top + 'px';
       c.card.style.visibility = '';
       lowest = Math.max(lowest, c.top + c.h + 40);
